@@ -35,7 +35,6 @@ h1 small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;co
 .stats b.pop-up{transform:scale(1.22);color:var(--ok)}
 .stats b.pop-down{transform:scale(1.22);color:var(--red)}
 
-/* 變化量跳動小標籤 */
 .delta-badge{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:4px;display:inline-block;animation:floatUp 1.6s ease forwards}
 .delta-badge.up{background:#e6f4ea;color:var(--ok)}
 .delta-badge.down{background:#fce8e6;color:var(--red)}
@@ -46,7 +45,6 @@ h1 small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;co
   100%{opacity:0;transform:translateY(-6px)}
 }
 
-/* 進度條樣式 */
 .avg-bar-wrap{width:100%;height:7px;background:var(--paper);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
 .avg-bar-fill{height:100%;background:var(--accent);border-radius:99px;width:0%;transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s}
 
@@ -71,11 +69,22 @@ h1 small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;co
 .htag.mid{background:#e8ecf4;color:var(--ink2)}
 .htag.yes{background:#e6f4ea;color:var(--ok)}
 .hint{color:var(--ink2);font-size:14px;margin-top:20px}
+
+/* 手動展開筆記區樣式 */
+.note-panel{margin-top:14px;padding:12px;background:#f8f9fc;border:1px solid var(--line);border-radius:10px;text-align:left;animation:in .2s ease}
+.note-panel-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.note-content{font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.note-empty{font-size:13px;color:var(--ink2);font-style:italic}
+.note-edit-area{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;resize:vertical;min-height:68px;background:#fff;color:var(--ink)}
+.note-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+.has-note-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e6a100;margin-left:5px;vertical-align:middle}
+
 button{font-family:inherit}
 .btn{border:0;border-radius:10px;padding:12px 20px;font-size:16px;cursor:pointer;background:var(--accent);color:#fff}
 .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
 .btn.danger{background:var(--red);color:#fff}
 .btn.sm{padding:6px 12px;font-size:13px;border-radius:6px}
+.btn.xs{padding:4px 10px;font-size:12px;border-radius:6px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn:focus-visible,.toggle-btn:focus-visible,summary:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
 .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
@@ -89,7 +98,8 @@ summary{cursor:pointer;padding:12px 0;font-weight:500}
 details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 details>div{padding-bottom:16px}
 label{display:block;font-size:14px;margin-top:8px;color:var(--ink2)}
-input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px}
+textarea{resize:vertical;min-height:64px}
 .msg{margin-top:10px;font-size:14px;white-space:pre-line}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
 .empty{padding:20px 0}
 .empty p{margin:0 0 14px;color:var(--ink2)}
@@ -105,13 +115,14 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;bor
 
 .edit-search{display:flex;gap:10px;margin-bottom:14px}
 .word-list{display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;padding-right:4px}
-.word-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-.word-info{display:flex;flex-direction:column}
+.word-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.word-info{display:flex;flex-direction:column;min-width:0}
 .word-title{font-weight:700;font-size:16px;color:var(--ink)}
 .word-sub{font-size:13px;color:var(--ink2)}
+.word-note-preview{font-size:12px;color:var(--accent);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);display:none;justify-content:center;align-items:center;z-index:100;padding:16px}
 .modal-bg.active{display:flex}
-.modal{background:var(--card);border-radius:14px;padding:24px;width:100%;max-width:480px;box-shadow:0 10px 25px rgba(0,0,0,0.15)}
+.modal{background:var(--card);border-radius:14px;padding:24px;width:100%;max-width:480px;box-shadow:0 10px 25px rgba(0,0,0,0.15);max-height:90vh;overflow-y:auto}
 .modal h3{margin:0 0 16px;font-family:var(--serif);font-size:20px}
 
 .chart-container{display:flex;flex-direction:column;gap:12px;margin-top:16px}
@@ -121,7 +132,7 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;bor
 .chart-bar-fill{background:var(--accent);height:100%;border-radius:7px;transition:width 0.4s ease}
 .chart-value{width:70px;text-align:right;font-weight:700;color:var(--ink)}
 
-@media(prefers-reduced-motion:reduce){.ans,.chart-bar-fill,.avg-bar-fill,.stats b,.delta-badge{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.ans,.note-panel,.chart-bar-fill,.avg-bar-fill,.stats b,.delta-badge{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -186,6 +197,7 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;bor
       <label>漢字（沒有可留空）<input type="text" id="fKanji" autocomplete="off"></label>
       <label>平假名（必填）<input type="text" id="fKana" autocomplete="off"></label>
       <label>中文意思（必填）<input type="text" id="fMeaning" autocomplete="off"></label>
+      <label>筆記（選填，例如易混淆字、口訣或例句）<textarea id="fNote" placeholder="可留空，複習時需手動點擊才會顯示"></textarea></label>
       <div class="row" style="justify-content:flex-start"><button class="btn" id="addBtn">加入單字庫</button></div>
       <p class="small">熟悉度會從 0 開始，day 由系統依考試日期自動記錄。</p>
       <div class="msg" id="addMsg"></div>
@@ -195,7 +207,7 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;bor
   <details id="csvBox">
     <summary>CSV 匯入與匯出</summary>
     <div>
-      <p class="small">欄位：漢字、ひらがな（或 平假名）、意味（或 中文意思）、熟悉度、day。匯入時只會加入新單字，已存在的單字不會被覆蓋。</p>
+      <p class="small">欄位：漢字、ひらがな（或 平假名）、意味（或 中文意思）、熟悉度、day、筆記。匯入時只會加入新單字，已存在的單字不會被覆蓋。</p>
       <div class="row" style="justify-content:flex-start">
         <button class="btn" id="exportBtn">匯出 CSV</button>
         <button class="btn ghost" id="importBtn">選擇 CSV 匯入</button>
@@ -229,7 +241,7 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;bor
   <div class="rank-card">
     <h2 style="margin:0 0 12px;font-size:20px;font-family:var(--serif)">搜尋與編輯單字</h2>
     <div class="edit-search">
-      <input type="text" id="searchKw" placeholder="搜尋漢字或平假名..." autocomplete="off">
+      <input type="text" id="searchKw" placeholder="搜尋漢字、平假名、意思或筆記..." autocomplete="off">
     </div>
     <div id="wordListContainer" class="word-list"></div>
   </div>
@@ -250,6 +262,7 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;bor
       <div style="flex:1"><label>熟悉度 (0~5)<input type="number" id="editLevel" min="0" max="5"></label></div>
       <div style="flex:1"><label>天數 (day)<input type="number" id="editDay" min="0"></label></div>
     </div>
+    <label>筆記（手動點擊才會顯示）<textarea id="editNote" placeholder="輸入針對這個單字的小補充..."></textarea></label>
     <div class="row" style="justify-content:space-between;margin-top:20px">
       <button class="btn danger sm" id="deleteWordBtn">刪除單字</button>
       <div style="display:flex;gap:8px">
@@ -265,12 +278,17 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:9px 10px;bor
 const WK='kotobaMate.words', EK='kotobaMate.exam';
 const BASE=[100,80,60,40,20,5];
 const SAMPLE=[
- ['締切','しめきり','截止日期'],['都合','つごう','方便、情況'],['延期','えんき','延期'],
- ['','たぶん','大概'],['迷う','まよう','迷惑、猶豫'],['届ける','とどける','送達']
+ ['締切','しめきり','截止日期','注意「締」的寫法，常與「申し込み」連用'],
+ ['都合','つごう','方便、情況','都合がいい（時間方便）／都合が悪い（不方便）'],
+ ['延期','えんき','延期',''],
+ ['','たぶん','大概',''],
+ ['迷う','まよう','迷惑、猶豫','道に迷う（迷路）'],
+ ['届ける','とどける','送達','他動詞；自動詞為「届く（とどく）」']
 ];
 const $=id=>document.getElementById(id);
 let words=[], examStr='2026-12-06', mode='mix', levelFilter='all', isRecentOnly=false;
 let cur=null, qType='kana', shown=false, rated=false;
+let noteOpen=false, noteEditing=false;
 let lastAvg=null, deltaTimer=null;
 
 /* ---------- page switch ---------- */
@@ -325,7 +343,8 @@ function renderRanking(){
   rankedWords.forEach((item, index) => {
     const tr = el('tr');
     const isTop3 = index < 3 ? ' top3' : '';
-    const wordDisplay = item.kanji ? '<b>' + item.kanji + '</b> (' + item.kana + ')' : '<b>' + item.kana + '</b>';
+    const noteBadge = (item.note && item.note.trim()) ? ' 📝' : '';
+    const wordDisplay = item.kanji ? '<b>' + item.kanji + '</b> (' + item.kana + ')' + noteBadge : '<b>' + item.kana + '</b>' + noteBadge;
     
     tr.innerHTML = '<td class="rank-num' + isTop3 + '">#' + (index + 1) + '</td><td>' + wordDisplay + '</td><td>' + item.meaning + '</td><td style="text-align:right"><span class="bad-tag">' + item.forgotCount + ' 次</span> <small class="small">(/ ' + item.totalCount + ' 次)</small></td>';
     tbody.appendChild(tr);
@@ -384,7 +403,10 @@ function renderWordManageList(){
   const filtered = words.map((w, idx) => ({ ...w, originalIndex: idx }))
   .filter(w => {
     if(!kw) return true;
-    return (w.kanji && w.kanji.toLowerCase().includes(kw)) || (w.kana && w.kana.toLowerCase().includes(kw)) || (w.meaning && w.meaning.toLowerCase().includes(kw));
+    return (w.kanji && w.kanji.toLowerCase().includes(kw)) ||
+           (w.kana && w.kana.toLowerCase().includes(kw)) ||
+           (w.meaning && w.meaning.toLowerCase().includes(kw)) ||
+           (w.note && w.note.toLowerCase().includes(kw));
   });
 
   if(filtered.length === 0){
@@ -399,6 +421,9 @@ function renderWordManageList(){
     const info = el('div', 'word-info');
     info.appendChild(el('div', 'word-title', titleText));
     info.appendChild(el('div', 'word-sub', `${item.meaning} ｜ 熟悉度: ${item.level} ｜ day: ${item.day}`));
+    if(item.note && item.note.trim()){
+      info.appendChild(el('div', 'word-note-preview', '📝 ' + item.note.trim().replace(/\n+/g, ' ')));
+    }
     
     const editBtn = el('button', 'btn ghost sm', '編輯');
     editBtn.onclick = () => openEditModal(item.originalIndex);
@@ -420,6 +445,7 @@ function openEditModal(index){
   $('editMeaning').value = w.meaning || '';
   $('editLevel').value = w.level;
   $('editDay').value = w.day;
+  $('editNote').value = w.note || '';
   $('editModalBg').classList.add('active');
 }
 
@@ -436,6 +462,7 @@ $('saveEditBtn').onclick = () => {
   const meaning = $('editMeaning').value.trim();
   const level = Math.min(5, Math.max(0, Number($('editLevel').value) || 0));
   const day = Math.max(0, Number($('editDay').value) || 0);
+  const note = $('editNote').value.trim();
 
   if(!kana || !meaning){
     alert('請填寫平假名與中文意思！');
@@ -447,12 +474,14 @@ $('saveEditBtn').onclick = () => {
   words[index].meaning = meaning;
   words[index].level = level;
   words[index].day = day;
+  words[index].note = note;
 
   save();
   renderStats(true);
   renderWordManageList();
   closeEditModal();
-  next();
+  if(cur === words[index]) render();
+  else next();
 };
 
 $('deleteWordBtn').onclick = () => {
@@ -473,7 +502,7 @@ $('deleteWordBtn').onclick = () => {
 function load(){
   try{
     const w=JSON.parse(localStorage.getItem(WK)||'[]'); 
-    if(Array.isArray(w)) words=w.filter(x=>x&&x.kana&&x.meaning);
+    if(Array.isArray(w)) words=w.filter(x=>x&&x.kana&&x.meaning).map(x=>({...x, note: x.note || ''}));
   }catch(e){words=[];}
   try{examStr=localStorage.getItem(EK)||examStr;}catch(e){}
 }
@@ -503,23 +532,20 @@ function renderStats(animate = false){
 
   avgEl.textContent = curAvg.toFixed(2);
 
-  // 更新進度條寬度與顏色
   const pct = Math.min(100, Math.max(0, (curAvg / 5) * 100));
   barEl.style.width = pct + '%';
   if(curAvg < 1.5) barEl.style.backgroundColor = 'var(--red)';
   else if(curAvg < 3.5) barEl.style.backgroundColor = 'var(--accent)';
   else barEl.style.backgroundColor = 'var(--ok)';
 
-  // 數值變化跳動回饋
   if(animate && lastAvg !== null && Math.abs(curAvg - lastAvg) > 0.0001){
     const diff = curAvg - lastAvg;
     const isUp = diff > 0;
     const sign = isUp ? '▲ +' : '▼ ';
-    // 若變動極小（例如單字庫龐大），顯示到小數點第3位以確保看得到變化
     const diffText = Math.abs(diff) < 0.01 ? diff.toFixed(3) : diff.toFixed(2);
 
     avgEl.classList.remove('pop-up', 'pop-down');
-    void avgEl.offsetWidth; // 觸發重繪重啟 CSS 動畫
+    void avgEl.offsetWidth;
     avgEl.classList.add(isUp ? 'pop-up' : 'pop-down');
 
     deltaEl.innerHTML = `<span class="delta-badge ${isUp ? 'up' : 'down'}">${sign}${diffText}</span>`;
@@ -585,7 +611,9 @@ function pickType(w){
 function next(){
   cur=words.length?draw(cur):null;
   if(cur) qType=pickType(cur);
-  shown=false; rated=false; render();
+  shown=false; rated=false;
+  noteOpen=false; noteEditing=false; // 每次抽新單字，筆記預設必須隱藏
+  render();
   if(cur && qType === 'kana') speak();
 }
 
@@ -647,8 +675,65 @@ function render(){
   }else{
     card.appendChild(el('div','hint','先試著回想讀音與意思，再查看答案'));
   }
+
+  /* 手動點擊展開的筆記區塊 */
+  if(noteOpen){
+    const nPanel = el('div', 'note-panel');
+    const nHead = el('div', 'note-panel-head');
+    nHead.appendChild(el('span', null, '📝 單字小筆記'));
+
+    if(!noteEditing){
+      const editTrigger = el('button', 'btn ghost xs', cur.note && cur.note.trim() ? '編輯筆記' : '寫筆記');
+      editTrigger.onclick = () => { noteEditing = true; render(); };
+      nHead.appendChild(editTrigger);
+      nPanel.appendChild(nHead);
+
+      if(cur.note && cur.note.trim()){
+        nPanel.appendChild(el('div', 'note-content', cur.note));
+      } else {
+        nPanel.appendChild(el('div', 'note-empty', '目前還沒有筆記，點擊右上角「寫筆記」可補充記憶口訣或易混淆提醒。'));
+      }
+    } else {
+      nPanel.appendChild(nHead);
+      const ta = el('textarea', 'note-edit-area');
+      ta.value = cur.note || '';
+      ta.placeholder = '輸入針對這個單字的小補充...';
+      nPanel.appendChild(ta);
+
+      const nActs = el('div', 'note-actions');
+      const cancelBtn = el('button', 'btn ghost xs', '取消');
+      cancelBtn.onclick = () => { noteEditing = false; render(); };
+      const saveBtn = el('button', 'btn xs', '儲存筆記');
+      saveBtn.onclick = () => {
+        cur.note = ta.value.trim();
+        save();
+        noteEditing = false;
+        render();
+      };
+      nActs.appendChild(cancelBtn);
+      nActs.appendChild(saveBtn);
+      nPanel.appendChild(nActs);
+    }
+    card.appendChild(nPanel);
+  }
+
   const row=el('div','row');
   const rep=el('button','btn ghost','🔊 重播發音'); rep.onclick=speak; row.appendChild(rep);
+
+  // 手動切換筆記按鈕
+  const hasNote = !!(cur.note && cur.note.trim());
+  const noteBtnLabel = noteOpen ? '收起筆記' : (hasNote ? '📝 查看筆記' : '📝 新增筆記');
+  const noteBtn = el('button', 'btn ghost', noteBtnLabel);
+  if(!noteOpen && hasNote){
+    noteBtn.appendChild(el('span', 'has-note-dot'));
+  }
+  noteBtn.onclick = () => {
+    noteOpen = !noteOpen;
+    if(!noteOpen) noteEditing = false;
+    render();
+  };
+  row.appendChild(noteBtn);
+
   if(!shown){const s=el('button','btn','查看答案'); s.onclick=()=>{shown=true;render();}; row.appendChild(s);}
   act.appendChild(row);
   if(shown){
@@ -672,19 +757,19 @@ function msg(id,t,type){const m=$(id);m.textContent=t;m.className='msg '+(type||
 function key(w){return (w.kanji||'')+'|'+w.kana;}
 function sampleLoad(){
   const day=daysLeft().n; const keys=new Set(words.map(key));
-  SAMPLE.forEach(([k,h,m])=>{
-    const w={kanji:k,kana:h,meaning:m,level:0,day,history:[]};
+  SAMPLE.forEach(([k,h,m,n])=>{
+    const w={kanji:k,kana:h,meaning:m,level:0,day,note:n||'',history:[]};
     if(!keys.has(key(w))) words.push(w);
   });
   save(); renderStats(false); next();
 }
 $('addBtn').onclick=()=>{
-  const kanji=$('fKanji').value.trim(), kana=$('fKana').value.trim(), meaning=$('fMeaning').value.trim();
+  const kanji=$('fKanji').value.trim(), kana=$('fKana').value.trim(), meaning=$('fMeaning').value.trim(), note=$('fNote').value.trim();
   if(!kana||!meaning){msg('addMsg','請填寫平假名與中文意思。','err');return;}
-  const w={kanji,kana,meaning,level:0,day:daysLeft().n,history:[]};
+  const w={kanji,kana,meaning,level:0,day:daysLeft().n,note,history:[]};
   if(words.some(x=>key(x)===key(w))){msg('addMsg','這個單字已經在單字庫裡了。','err');return;}
   words.push(w); save(); renderStats(false);
-  ['fKanji','fKana','fMeaning'].forEach(i=>$(i).value='');
+  ['fKanji','fKana','fMeaning','fNote'].forEach(i=>$(i).value='');
   msg('addMsg','已加入：'+(kanji||kana)+'（'+meaning+'）','ok');
   if(!cur) next();
 };
@@ -702,14 +787,16 @@ function parseCSV(text){
   row.push(f); if(row.some(x=>x.trim()!==''))rows.push(row);
   return rows;
 }
-function esc(s){s=String(s);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function esc(s){s=String(s==null?'':s);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 $('exportBtn').onclick=()=>{
   if(!words.length){msg('csvMsg','單字庫是空的，沒有可匯出的資料。','err');return;}
-  const lines=['漢字,ひらがな,意味,熟悉度,day'].concat(words.map(w=>[w.kanji,w.kana,w.meaning,w.level,w.day].map(esc).join(',')));
+  const lines=['漢字,ひらがな,意味,熟悉度,day,筆記'].concat(
+    words.map(w=>[w.kanji,w.kana,w.meaning,w.level,w.day,w.note||''].map(esc).join(','))
+  );
   const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='vocab.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  msg('csvMsg','已匯出 '+words.length+' 個單字。','ok');
+  msg('csvMsg','已匯出 '+words.length+' 個單字（含筆記欄位）。','ok');
 };
 $('importBtn').onclick=()=>$('file').click();
 $('file').onchange=e=>{
@@ -726,13 +813,14 @@ function importCSV(text){
   const idx=names=>H.findIndex(h=>names.includes(h));
   const iK=idx(['漢字','kanji']), iH=idx(['ひらがな','平假名','hiragana','kana']),
         iM=idx(['意味','中文意思','meaning']), iL=idx(['熟悉度','level']),
-        iD=idx(['day','天數']);
+        iD=idx(['day','天數']), iN=idx(['筆記','note','notes','備註']);
   if(iH<0||iM<0){msg('csvMsg','缺少必要欄位：需要「ひらがな／平假名」與「意味／中文意思」。','err');return;}
   const defaultDay=daysLeft().n, keys=new Set(words.map(key)); let added=0,dup=0; const errs=[];
   rows.slice(1).forEach((r,i)=>{
     const n=i+2, g=j=>j>=0?(r[j]||'').trim():'';
     const dayVal = iD>=0 && g(iD)!=='' ? Number(g(iD)) : defaultDay;
-    const w={kanji:g(iK),kana:g(iH),meaning:g(iM),level:0,day:isNaN(dayVal)?defaultDay:dayVal,history:[]};
+    const noteVal = iN>=0 ? (r[iN]||'').trim() : '';
+    const w={kanji:g(iK),kana:g(iH),meaning:g(iM),level:0,day:isNaN(dayVal)?defaultDay:dayVal,note:noteVal,history:[]};
     if(!w.kana||!w.meaning){errs.push('第 '+n+' 列：平假名或中文意思為空');return;}
     const lv=g(iL);
     if(lv!==''){const v=Number(lv); if(!Number.isInteger(v)||v<0||v>5){errs.push('第 '+n+' 列：熟悉度必須是 0～5 的整數（「'+lv+'」）');return;} w.level=v;}

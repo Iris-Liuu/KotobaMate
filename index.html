@@ -15,75 +15,58 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 h1{font-family:var(--serif);font-size:28px;margin:0;line-height:1.2}
 h1 small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink2)}
+h2{margin:0 0 10px;font-size:20px;font-family:var(--serif)}
 .count{text-align:right}
 .count b{font-family:var(--serif);font-size:44px;line-height:1;color:var(--accent)}
 .count span{font-size:13px;color:var(--ink2);display:block}
 .count input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:#fff;color:var(--ink)}
-
-.nav-tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:2px solid var(--line);padding-bottom:8px;flex-wrap:wrap}
-.nav-tabs button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:15px;font-weight:700;padding:6px 12px;cursor:pointer;border-radius:6px}
+.nav-tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:2px solid var(--line);padding-bottom:8px;flex-wrap:wrap}
+.nav-tabs button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:14px;font-weight:700;padding:6px 10px;cursor:pointer;border-radius:6px}
 .nav-tabs button.active{background:var(--accent);color:#fff}
-
-.page{display:none}
-.page.active{display:block}
-
-/* 統計區塊與平均熟悉度可視化 */
+.page{display:none}.page.active{display:block}
 .stats{display:flex;gap:10px;margin-bottom:14px;align-items:stretch}
-.stats > div{flex:1;background:var(--card);border-radius:10px;padding:10px 14px;border:1px solid var(--line);font-size:14px;color:var(--ink2);display:flex;flex-direction:column;justify-content:center}
+.stats>div{flex:1;background:var(--card);border-radius:10px;padding:10px 14px;border:1px solid var(--line);font-size:14px;color:var(--ink2);display:flex;flex-direction:column;justify-content:center}
 .stat-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
-.stats b{font-size:22px;color:var(--ink);margin-left:4px;display:inline-block;transition:transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s}
-.stats b.pop-up{transform:scale(1.22);color:var(--ok)}
-.stats b.pop-down{transform:scale(1.22);color:var(--red)}
-
+.stats b{font-size:22px;color:var(--ink);margin-left:4px;display:inline-block;transition:transform .25s cubic-bezier(.34,1.56,.64,1),color .25s}
+.stats b.pop-up{transform:scale(1.22);color:var(--ok)}.stats b.pop-down{transform:scale(1.22);color:var(--red)}
 .delta-badge{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:4px;display:inline-block;animation:floatUp 1.6s ease forwards}
-.delta-badge.up{background:#e6f4ea;color:var(--ok)}
-.delta-badge.down{background:#fce8e6;color:var(--red)}
-@keyframes floatUp{
-  0%{opacity:0;transform:translateY(4px) scale(0.9)}
-  15%{opacity:1;transform:translateY(0) scale(1)}
-  80%{opacity:1;transform:translateY(-2px)}
-  100%{opacity:0;transform:translateY(-6px)}
-}
-
-.avg-bar-wrap{width:100%;height:7px;background:var(--paper);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
-.avg-bar-fill{height:100%;background:var(--accent);border-radius:99px;width:0%;transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s}
-
+.delta-badge.up{background:#e6f4ea;color:var(--ok)}.delta-badge.down{background:#fce8e6;color:var(--red)}
+@keyframes floatUp{0%{opacity:0;transform:translateY(4px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.bar-wrap{width:100%;height:7px;background:var(--paper);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.bar-fill{height:100%;background:var(--accent);border-radius:99px;width:0;transition:width .45s,background-color .45s}
+.daily{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px;color:var(--ink2)}
+.daily-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.daily input{width:64px;display:inline-block;padding:2px 6px;margin:0 4px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px}
+.streak{font-weight:700;color:#d96b27}
 .controls{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
-.select-input{border:1px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent);padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;font-weight:500;outline:none;flex:1 1 auto;min-width:130px}
-.select-input:focus{outline:2px solid #f0b429}
-.toggle-btn{border:1px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent);padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.select-input{border:1px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent);padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;font-weight:500;flex:1 1 auto;min-width:120px}
+.toggle-btn{border:1px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent);padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;font-weight:500;white-space:nowrap}
 .toggle-btn[aria-pressed=true]{background:var(--accent);color:#fff}
-
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 20px 24px;text-align:center;position:relative;min-height:220px}
 .tag{position:absolute;top:12px;left:16px;font-size:13px;color:var(--ink2)}
 .q{font-family:var(--serif);font-size:clamp(26px,7vw,42px);font-weight:700;word-break:break-all;margin:12px 0 6px;line-height:1.3}
 .ans{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line);animation:in .2s ease}
 @keyframes in{from{opacity:0}to{opacity:1}}
-.ans .a1{font-family:var(--serif);font-size:26px;font-weight:700}
-.ans .a2{font-size:18px;color:var(--ink2);margin-top:2px}
+.ans .a1{font-family:var(--serif);font-size:26px;font-weight:700}.ans .a2{font-size:18px;color:var(--ink2);margin-top:2px}
 .history-box{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2);text-align:left}
 .history-title{font-weight:500;margin-bottom:6px;display:flex;justify-content:space-between}
 .history-tags{display:flex;gap:6px;flex-wrap:wrap}
 .htag{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
-.htag.no{background:#fce8e6;color:var(--red)}
-.htag.mid{background:#e8ecf4;color:var(--ink2)}
-.htag.yes{background:#e6f4ea;color:var(--ok)}
+.htag.no{background:#fce8e6;color:var(--red)}.htag.mid{background:#e8ecf4;color:var(--ink2)}.htag.yes{background:#e6f4ea;color:var(--ok)}
 .hint{color:var(--ink2);font-size:14px;margin-top:20px}
-
+.banner{background:#fff6dc;border:1px solid #e6c267;color:var(--warn);border-radius:10px;padding:6px 12px;font-size:13px;margin-bottom:10px;display:none}
 .note-panel{margin-top:14px;padding:12px;background:#f8f9fc;border:1px solid var(--line);border-radius:10px;text-align:left;animation:in .2s ease}
 .note-panel-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
-.note-content{font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.note-content{font-size:14px;white-space:pre-wrap;word-break:break-word}
 .note-empty{font-size:13px;color:var(--ink2);font-style:italic}
-.note-edit-area{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;resize:vertical;min-height:68px;background:#fff;color:var(--ink)}
+.note-edit-area{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;min-height:68px;background:#fff;color:var(--ink)}
 .note-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
 .has-note-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e6a100;margin-left:5px;vertical-align:middle}
-
 button{font-family:inherit}
 .btn{border:0;border-radius:10px;padding:12px 20px;font-size:16px;cursor:pointer;background:var(--accent);color:#fff}
 .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
-.btn.danger{background:var(--red);color:#fff}
-.btn.sm{padding:6px 12px;font-size:13px;border-radius:6px}
-.btn.xs{padding:4px 10px;font-size:12px;border-radius:6px}
+.btn.danger{background:var(--red)}.btn.sm{padding:6px 12px;font-size:13px;border-radius:6px}.btn.xs{padding:4px 10px;font-size:12px;border-radius:6px}
+.btn.star{background:#fff;color:#c58a00;border:1px solid #e6c267}.btn.star.on{background:#fff1cc}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn:focus-visible,.toggle-btn:focus-visible,summary:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
 .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
@@ -97,49 +80,40 @@ summary{cursor:pointer;padding:12px 0;font-weight:500}
 details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 details>div{padding-bottom:16px}
 label{display:block;font-size:14px;margin-top:8px;color:var(--ink2)}
-input[type=text],input[type=url],input[type=password],input[type=number],select:not(.select-input),textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px;background:#fff;color:var(--ink)}
+input[type=text],input[type=url],input[type=password],input[type=number],input[type=date],select:not(.select-input),textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px;background:#fff;color:var(--ink)}
 textarea{resize:vertical;min-height:64px}
 .msg{margin-top:10px;font-size:14px;white-space:pre-line}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
-.empty{padding:20px 0}
-.empty p{margin:0 0 14px;color:var(--ink2)}
+.empty{padding:20px 0}.empty p{margin:0 0 14px;color:var(--ink2)}
 .small{font-size:13px;color:var(--ink2)}
-
 .rank-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:10px}
 .rank-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 .rank-table th,.rank-table td{padding:10px 8px;border-bottom:1px solid var(--line)}
 .rank-table th{color:var(--ink2);font-weight:500;font-size:13px}
 .rank-num{font-weight:700;font-family:var(--serif);font-size:16px;color:var(--accent);width:36px;text-align:center}
-.rank-num.top3{color:var(--red);font-size:18px}
-.bad-tag{color:var(--red);font-weight:700}
-
+.rank-num.top3{color:var(--red);font-size:18px}.bad-tag{color:var(--red);font-weight:700}
 .edit-search{display:flex;gap:10px;margin-bottom:14px}
 .word-list{display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;padding-right:4px}
 .word-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .word-info{display:flex;flex-direction:column;min-width:0}
-.word-title{font-weight:700;font-size:16px;color:var(--ink)}
-.word-sub{font-size:13px;color:var(--ink2)}
+.word-title{font-weight:700;font-size:16px}.word-sub{font-size:13px;color:var(--ink2)}
 .word-note-preview{font-size:12px;color:var(--accent);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);display:none;justify-content:center;align-items:center;z-index:100;padding:16px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;justify-content:center;align-items:center;z-index:100;padding:16px}
 .modal-bg.active{display:flex}
-.modal{background:var(--card);border-radius:14px;padding:24px;width:100%;max-width:480px;box-shadow:0 10px 25px rgba(0,0,0,0.15);max-height:90vh;overflow-y:auto}
+.modal{background:var(--card);border-radius:14px;padding:24px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
 .modal h3{margin:0 0 16px;font-family:var(--serif);font-size:20px}
-
 .chart-container{display:flex;flex-direction:column;gap:12px;margin-top:16px}
 .chart-row{display:flex;align-items:center;gap:10px;font-size:13px}
-.chart-label{width:75px;color:var(--ink2);font-weight:500;white-space:nowrap}
-.chart-bar-bg{flex:1;background:var(--paper);border-radius:8px;height:24px;overflow:hidden;position:relative;border:1px solid var(--line)}
-.chart-bar-fill{background:var(--accent);height:100%;border-radius:7px;transition:width 0.4s ease}
-.chart-value{width:70px;text-align:right;font-weight:700;color:var(--ink)}
-
-/* 智慧匯入（照片 / 文字 / YouTube）樣式 */
+.chart-label{width:85px;color:var(--ink2);font-weight:500;white-space:nowrap}
+.chart-bar-bg{flex:1;background:var(--paper);border-radius:8px;height:24px;overflow:hidden;border:1px solid var(--line)}
+.chart-bar-fill{height:100%;border-radius:7px;transition:width .4s}
+.chart-value{width:50px;text-align:right;font-weight:700}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:540px){.grid-2{grid-template-columns:1fr}}
+@media(max-width:540px){.grid-2,.cand-grid{grid-template-columns:1fr!important}}
 .source-tabs{display:flex;gap:8px;margin:14px 0 8px;flex-wrap:wrap}
 .source-tabs button{flex:1;min-width:120px;border:1px solid var(--line);background:#f8f9fc;color:var(--ink2);font:inherit;font-size:14px;font-weight:700;padding:8px 10px;border-radius:10px;cursor:pointer}
 .source-tabs button.active{border-color:var(--accent);background:var(--accent);color:#fff}
-.source-pane{display:none}
-.source-pane.active{display:block}
-.dropzone{margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#f8f9fc;cursor:pointer;transition:border-color .2s,background .2s}
+.source-pane{display:none}.source-pane.active{display:block}
+.dropzone{margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#f8f9fc;cursor:pointer}
 .dropzone.dragover{border-color:var(--accent);background:#eef2fb}
 .preview-img{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line);margin-top:12px;display:none}
 .cand-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
@@ -147,17 +121,20 @@ textarea{resize:vertical;min-height:64px}
 .cand-item{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
 .cand-item.is-dup{border-color:#e6c267;background:#fffdf4}
 .cand-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.cand-check{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.cand-check{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-weight:700;cursor:pointer}
 .cand-check input{width:auto;margin:0}
 .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
-.badge.new{background:#e6f4ea;color:var(--ok)}
-.badge.dup{background:#fff1cc;color:var(--warn)}
+.badge.new{background:#e6f4ea;color:var(--ok)}.badge.dup{background:#fff1cc;color:var(--warn)}
 .cand-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:540px){.cand-grid{grid-template-columns:1fr}}
-.cand-grid label{margin-top:2px;font-size:12px}
-.cand-grid input{padding:6px 8px;font-size:14px}
-
-@media(prefers-reduced-motion:reduce){.ans,.note-panel,.chart-bar-fill,.avg-bar-fill,.stats b,.delta-badge{animation:none;transition:none}}
+.cand-grid label{margin-top:2px;font-size:12px}.cand-grid input{padding:6px 8px;font-size:14px}
+/* quiz */
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;font-size:16px;cursor:pointer;text-align:left;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:#e6f4ea;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:#fce8e6;border-color:var(--red);color:var(--red)}
+.score{font-family:var(--serif);font-size:48px;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -166,32 +143,35 @@ textarea{resize:vertical;min-height:64px}
   <h1>Kotoba Mate<small>日文單字複習工具</small></h1>
   <div class="count">
     <b id="days">–</b><span id="daysLabel">天後考試</span>
-    <label style="margin:2px 0 0;display:inline-block">考試日期 <input type="date" id="examDate"></label>
+    <label style="margin:2px 0 0;display:inline-block">考試日期 <input type="date" id="examDate" style="width:auto"></label>
   </div>
 </header>
 
 <nav class="nav-tabs" role="tablist">
-  <button id="tabReview" class="active" onclick="switchPage('review')">🎴 單字卡複習</button>
+  <button id="tabReview" class="active" onclick="switchPage('review')">🎴 複習</button>
+  <button id="tabQuiz" onclick="switchPage('quiz')">🧪 測驗</button>
+  <button id="tabFocus" onclick="switchPage('focus')">⭐ 重點複習</button>
   <button id="tabImport" onclick="switchPage('import')">📥 智慧匯入</button>
-  <button id="tabRanking" onclick="switchPage('ranking')">📊 弱點排行榜</button>
-  <button id="tabChart" onclick="switchPage('chart')">📈 熟悉度分析</button>
-  <button id="tabManage" onclick="switchPage('manage')">✏️ 編輯單字庫</button>
+  <button id="tabRanking" onclick="switchPage('ranking')">📊 弱點</button>
+  <button id="tabChart" onclick="switchPage('chart')">📈 分析</button>
+  <button id="tabManage" onclick="switchPage('manage')">✏️ 單字庫</button>
 </nav>
 
-<!-- 分頁 1：單字卡複習 -->
+<!-- 複習 -->
 <div id="pageReview" class="page active">
-  <section class="stats" aria-label="學習統計">
-    <div>
-      <div class="stat-top">單字總數<b id="total">0</b></div>
+  <section class="daily" aria-label="今日目標">
+    <div class="daily-top">
+      <span>今日複習 <b id="todayCnt">0</b> / <input type="number" id="goalInput" min="1" max="500" aria-label="每日目標"> 個</span>
+      <span class="streak" id="streakTxt">🔥 連續 0 天</span>
     </div>
+    <div class="bar-wrap"><div id="goalBar" class="bar-fill"></div></div>
+  </section>
+
+  <section class="stats" aria-label="學習統計">
+    <div><div class="stat-top">單字總數<b id="total">0</b></div></div>
     <div>
-      <div class="stat-top">
-        平均熟悉度<b id="avg">0.00</b><span class="small">/ 5</span>
-        <span id="avgDelta"></span>
-      </div>
-      <div class="avg-bar-wrap" title="整體平均熟悉度進度">
-        <div id="avgBar" class="avg-bar-fill"></div>
-      </div>
+      <div class="stat-top">平均熟悉度<b id="avg">0.00</b><span class="small">/ 5</span><span id="avgDelta"></span></div>
+      <div class="bar-wrap"><div id="avgBar" class="bar-fill"></div></div>
     </div>
   </section>
 
@@ -201,7 +181,6 @@ textarea{resize:vertical;min-height:64px}
       <option value="kanji">🈁 只抽漢字</option>
       <option value="kana">あ 只抽平假名</option>
     </select>
-
     <select id="levelSelect" class="select-input">
       <option value="all">⭐ 全部熟悉度</option>
       <option value="0">熟悉度 0</option>
@@ -210,9 +189,10 @@ textarea{resize:vertical;min-height:64px}
       <option value="3">熟悉度 3 以下</option>
       <option value="4">熟悉度 4 以下</option>
     </select>
-
     <button class="toggle-btn" id="recentBtn" aria-pressed="false">✨ 近期新增</button>
+    <button class="toggle-btn" id="focusBtn" aria-pressed="false">⭐ 只複習重點</button>
   </div>
+  <div class="banner" id="poolBanner"></div>
 
   <section class="card" id="card" aria-live="polite"></section>
   <div id="actions"></div>
@@ -223,17 +203,24 @@ textarea{resize:vertical;min-height:64px}
       <label>漢字（沒有可留空）<input type="text" id="fKanji" autocomplete="off"></label>
       <label>平假名（必填）<input type="text" id="fKana" autocomplete="off"></label>
       <label>中文意思（必填）<input type="text" id="fMeaning" autocomplete="off"></label>
-      <label>筆記（選填，例如易混淆字、口訣或例句）<textarea id="fNote" placeholder="可留空，複習時需手動點擊才會顯示"></textarea></label>
+      <label>筆記（選填）<textarea id="fNote" placeholder="易混淆字、口訣或例句"></textarea></label>
       <div class="row" style="justify-content:flex-start"><button class="btn" id="addBtn">加入單字庫</button></div>
-      <p class="small">熟悉度會從 0 開始，day 由系統依考試日期自動記錄。</p>
       <div class="msg" id="addMsg"></div>
     </div>
   </details>
 
-  <details id="csvBox">
-    <summary>CSV 匯入與匯出</summary>
+  <details id="backupBox">
+    <summary>備份與還原（CSV / JSON）</summary>
     <div>
-      <p class="small">欄位：漢字、ひらがな（或 平假名）、意味（或 中文意思）、熟悉度、day、筆記。匯入時只會加入新單字，已存在的單字不會被覆蓋。</p>
+      <p class="small"><b>JSON 完整備份</b>：包含熟悉度、複習紀錄（弱點排行榜）、重點標記、每日目標與連續天數，換裝置請用這個。</p>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" id="jsonExportBtn">匯出 JSON 備份</button>
+        <button class="btn ghost" id="jsonImportBtn">還原 JSON（覆蓋目前資料）</button>
+        <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+      </div>
+      <div class="msg" id="jsonMsg"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <p class="small">CSV 欄位：漢字、ひらがな、意味、熟悉度、day、筆記、重點、歷史（JSON 字串）。匯入時只加入新單字，已存在的不會被覆蓋。</p>
       <div class="row" style="justify-content:flex-start">
         <button class="btn" id="exportBtn">匯出 CSV</button>
         <button class="btn ghost" id="importBtn">選擇 CSV 匯入</button>
@@ -244,12 +231,39 @@ textarea{resize:vertical;min-height:64px}
   </details>
 </div>
 
-<!-- 分頁 2：智慧匯入（照片 / 文字 / YouTube 連結） -->
+<!-- 測驗 -->
+<div id="pageQuiz" class="page">
+  <div class="rank-card">
+    <h2>選擇題測驗</h2>
+    <p class="small">看單字選出正確的中文意思。答對熟悉度 +1，答錯 −1，並計入複習紀錄與今日目標。</p>
+    <div class="grid-2">
+      <label>題目範圍<select id="quizSrc"><option value="all">全部單字</option><option value="focus">只測重點單字</option><option value="weak">熟悉度 2 以下</option></select></label>
+      <label>題數<select id="quizNum"><option>5</option><option selected>10</option><option>20</option></select></label>
+    </div>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="quizStartBtn">開始測驗</button></div>
+    <div class="msg" id="quizMsg"></div>
+    <div id="quizBox"></div>
+  </div>
+</div>
+
+<!-- 重點複習 -->
+<div id="pageFocus" class="page">
+  <div class="rank-card">
+    <h2>⭐ 重點複習資料夾</h2>
+    <p class="small">在複習卡片上按「☆ 加入重點」就會出現在這裡。</p>
+    <div class="row" style="justify-content:flex-start;margin-top:8px">
+      <button class="btn" id="focusStartBtn">開始重點複習</button>
+      <button class="btn ghost" id="focusQuizBtn">重點單字測驗</button>
+    </div>
+    <div id="focusList" class="word-list" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- 智慧匯入 -->
 <div id="pageImport" class="page">
   <div class="rank-card">
-    <h2 style="margin:0 0 6px;font-size:20px;font-family:var(--serif)">智慧擷取單字匯入</h2>
-    <p class="small" style="margin:0 0 12px">選擇題本照片、貼上日文文章或輸入公開 YouTube 網址，擷取出的單字都會進入下方同一份確認清單，編修並檢查重複後再儲存。</p>
-
+    <h2>智慧擷取單字匯入</h2>
+    <p class="small" style="margin:0 0 12px">選擇題本照片、貼上日文文章或輸入公開 YouTube 網址，擷取結果會進入下方確認清單，編修並檢查重複後再儲存。</p>
     <div class="grid-2">
       <label>Gemini API Key（僅存於本機瀏覽器）
         <input type="password" id="apiKeyInput" placeholder="貼上 AIza... 開頭的 API Key" autocomplete="off">
@@ -270,17 +284,14 @@ textarea{resize:vertical;min-height:64px}
         <option value="gemini-3.8-flash">gemini-3.8-flash</option>
       </select>
     </label>
-
-    <div class="source-tabs" role="tablist" aria-label="匯入來源">
+    <div class="source-tabs">
       <button type="button" id="srcTabPhoto" class="active" onclick="switchImportSource('photo')">📷 題本照片</button>
       <button type="button" id="srcTabText" onclick="switchImportSource('text')">📝 貼上文字</button>
       <button type="button" id="srcTabYoutube" onclick="switchImportSource('youtube')">▶️ YouTube 連結</button>
     </div>
-
-    <!-- 來源 A：照片 -->
     <div id="srcPanePhoto" class="source-pane active">
       <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="選擇題本照片">
-        <div>點擊選擇題本照片，或將圖片拖曳至此（支援 JPG / PNG / WebP）</div>
+        <div>點擊選擇題本照片，或將圖片拖曳至此（JPG / PNG / WebP）</div>
         <div class="small" id="photoMeta" style="margin-top:4px">尚未選擇圖片</div>
         <img id="photoPreview" class="preview-img" alt="題本照片預覽">
         <input type="file" id="photoInput" accept="image/*" hidden>
@@ -290,36 +301,31 @@ textarea{resize:vertical;min-height:64px}
         <button class="btn ghost" id="clearPhotoBtn" style="display:none">清除照片</button>
       </div>
     </div>
-
-    <!-- 來源 B：貼上文字 -->
     <div id="srcPaneText" class="source-pane">
       <label>貼上日文段落、新聞或例句
-        <textarea id="rawTextInput" style="min-height:140px" placeholder="把想整理單字的日文文章、對話或講義文字貼在這裡..."></textarea>
+        <textarea id="rawTextInput" style="min-height:140px" placeholder="把想整理單字的日文文字貼在這裡..."></textarea>
       </label>
       <div class="row" style="justify-content:flex-start">
         <button class="btn" id="extractTextBtn">從文字整理單字</button>
         <button class="btn ghost" id="clearTextBtn">清空文字</button>
       </div>
     </div>
-
-    <!-- 來源 C：YouTube 連結 -->
     <div id="srcPaneYoutube" class="source-pane">
       <label>公開 YouTube 影片網址
         <input type="url" id="ytUrlInput" placeholder="https://www.youtube.com/watch?v=... 或 https://youtu.be/..." autocomplete="off">
       </label>
-      <p class="small" style="margin:6px 0 0">直接交由 Gemini 依影片音訊與畫面整理單字，並自動校正同音錯字。影片需設為公開；較長影片會消耗較多 token 額度。</p>
+      <p class="small" style="margin:6px 0 0">影片需設為公開；較長影片會消耗較多 token 額度。</p>
       <div class="row" style="justify-content:flex-start">
         <button class="btn" id="extractYtBtn">從影片整理單字</button>
         <button class="btn ghost" id="clearYtBtn">清空網址</button>
       </div>
     </div>
-
     <div class="msg" id="photoMsg"></div>
   </div>
 
   <div id="candSection" class="rank-card" style="display:none;margin-top:14px">
     <h3 style="margin:0 0 4px;font-size:18px;font-family:var(--serif)">確認擷取結果</h3>
-    <p class="small" style="margin:0">重複單字依「漢字｜平假名」比對，已自動取消勾選；你可以直接修改任何欄位。</p>
+    <p class="small" style="margin:0">重複單字依「漢字｜平假名」比對，已自動取消勾選；可直接修改任何欄位。</p>
     <div class="cand-toolbar">
       <span class="small" id="candSummary"></span>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -334,39 +340,34 @@ textarea{resize:vertical;min-height:64px}
   </div>
 </div>
 
-<!-- 分頁 3：弱點排行榜 -->
 <div id="pageRanking" class="page">
   <div class="rank-card">
-    <h2 style="margin:0 0 12px;font-size:20px;font-family:var(--serif)">錯最多次的單字 TOP 10</h2>
-    <p class="small" style="margin-bottom:16px">根據你按過「✕ 忘了」的累積次數進行排名：</p>
+    <h2>錯最多次的單字 TOP 10</h2>
+    <p class="small" style="margin-bottom:16px">依「✕ 忘了」與測驗答錯的累積次數排名：</p>
     <div id="rankContainer"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn ghost sm" id="rankToFocusBtn">把這 10 個加入重點複習</button></div>
   </div>
 </div>
 
-<!-- 分頁 4：熟悉度柱狀分析圖 -->
 <div id="pageChart" class="page">
   <div class="rank-card">
-    <h2 style="margin:0 0 8px;font-size:20px;font-family:var(--serif)">熟悉度分佈統計</h2>
-    <p class="small" style="margin-bottom:16px">即時分析單字庫中熟悉度 0 ~ 5 級的數量比例：</p>
+    <h2>熟悉度分佈統計</h2>
+    <p class="small">單字庫中熟悉度 0 ~ 5 級的數量比例：</p>
     <div id="chartContainer" class="chart-container"></div>
   </div>
 </div>
 
-<!-- 分頁 5：編輯單字庫 -->
 <div id="pageManage" class="page">
   <div class="rank-card">
-    <h2 style="margin:0 0 12px;font-size:20px;font-family:var(--serif)">搜尋與編輯單字</h2>
-    <div class="edit-search">
-      <input type="text" id="searchKw" placeholder="搜尋漢字、平假名、意思或筆記..." autocomplete="off">
-    </div>
+    <h2>搜尋與編輯單字</h2>
+    <div class="edit-search"><input type="text" id="searchKw" placeholder="搜尋漢字、平假名、意思或筆記..." autocomplete="off"></div>
     <div id="wordListContainer" class="word-list"></div>
   </div>
 </div>
 
-<p class="small" style="margin-top:16px">資料儲存在這個瀏覽器的 localStorage，換裝置或網址不會同步，請定期匯出 CSV 備份。</p>
+<p class="small" style="margin-top:16px">資料儲存在此瀏覽器的 localStorage，不會跨裝置同步，請定期匯出 JSON 備份。</p>
 </main>
 
-<!-- 編輯單字彈窗 (Modal) -->
 <div id="editModalBg" class="modal-bg">
   <div class="modal">
     <h3>修改單字內容</h3>
@@ -378,7 +379,8 @@ textarea{resize:vertical;min-height:64px}
       <div style="flex:1"><label>熟悉度 (0~5)<input type="number" id="editLevel" min="0" max="5"></label></div>
       <div style="flex:1"><label>天數 (day)<input type="number" id="editDay" min="0"></label></div>
     </div>
-    <label>筆記（手動點擊才會顯示）<textarea id="editNote" placeholder="輸入針對這個單字的小補充..."></textarea></label>
+    <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="editFocus" style="width:auto;margin:0">加入重點複習</label>
+    <label>筆記<textarea id="editNote"></textarea></label>
     <div class="row" style="justify-content:space-between;margin-top:20px">
       <button class="btn danger sm" id="deleteWordBtn">刪除單字</button>
       <div style="display:flex;gap:8px">
@@ -391,7 +393,7 @@ textarea{resize:vertical;min-height:64px}
 
 <script>
 (function(){
-const WK='kotobaMate.words', EK='kotobaMate.exam', KK='kotobaMate.geminiKey', MK='kotobaMate.geminiModel';
+const WK='kotobaMate.words', EK='kotobaMate.exam', KK='kotobaMate.geminiKey', MK='kotobaMate.geminiModel', DK='kotobaMate.daily';
 const BASE=[100,80,60,40,20,5];
 const SAMPLE=[
  ['締切','しめきり','截止日期','注意「締」的寫法，常與「申し込み」連用'],
@@ -402,658 +404,54 @@ const SAMPLE=[
  ['届ける','とどける','送達','他動詞；自動詞為「届く（とどく）」']
 ];
 const $=id=>document.getElementById(id);
-let words=[], examStr='2026-12-06', mode='mix', levelFilter='all', isRecentOnly=false;
-let cur=null, qType='kana', shown=false, rated=false;
-let noteOpen=false, noteEditing=false;
-let lastAvg=null, deltaTimer=null;
-let preparedImage=null, importCandidates=[];
+const pad=n=>String(n).padStart(2,'0');
+function dstr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function defaultExam(){const d=new Date();d.setDate(d.getDate()+30);return dstr(d);}
+let words=[], examStr=defaultExam(), mode='mix', levelFilter='all', isRecentOnly=false, isFocusOnly=false;
+let daily={goal:20,log:{}};
+let cur=null, qType='kana', shown=false, rated=false, noteOpen=false, noteEditing=false;
+let lastAvg=null, deltaTimer=null, preparedImage=null, importCandidates=[], quiz=null;
 
-/* ---------- page switch ---------- */
-window.switchPage = function(pName){
-  ['Review','Import','Ranking','Chart','Manage'].forEach(name => {
-    $('page' + name).classList.remove('active');
-    $('tab' + name).classList.remove('active');
-  });
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function msg(id,t,type){const m=$(id);m.textContent=t;m.className='msg '+(type||'');}
+function key(w){return (w.kanji||'')+'|'+w.kana;}
+function mk(o){return {kanji:o.kanji||'',kana:o.kana,meaning:o.meaning,level:o.level||0,day:typeof o.day==='number'?o.day:daysLeft().n,note:o.note||'',focus:!!o.focus,history:Array.isArray(o.history)?o.history:[]};}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function forgotCount(w){return (w.history||[]).filter(h=>h.res==='no').length;}
 
-  if(pName === 'review'){
-    $('pageReview').classList.add('active');
-    $('tabReview').classList.add('active');
-  } else if(pName === 'import'){
-    $('pageImport').classList.add('active');
-    $('tabImport').classList.add('active');
-    if(importCandidates.length) renderImportCandidates();
-  } else if(pName === 'ranking'){
-    $('pageRanking').classList.add('active');
-    $('tabRanking').classList.add('active');
-    renderRanking();
-  } else if(pName === 'chart'){
-    $('pageChart').classList.add('active');
-    $('tabChart').classList.add('active');
-    renderChart();
-  } else if(pName === 'manage'){
-    $('pageManage').classList.add('active');
-    $('tabManage').classList.add('active');
-    renderWordManageList();
-  }
+/* ---------- pages ---------- */
+const PAGES=['Review','Quiz','Focus','Import','Ranking','Chart','Manage'];
+window.switchPage=function(p){
+  PAGES.forEach(n=>{$('page'+n).classList.remove('active');$('tab'+n).classList.remove('active');});
+  const N=p[0].toUpperCase()+p.slice(1);
+  $('page'+N).classList.add('active');$('tab'+N).classList.add('active');
+  if(p==='import'&&importCandidates.length) renderImportCandidates();
+  if(p==='ranking') renderRanking();
+  if(p==='chart') renderChart();
+  if(p==='manage') renderWordManageList();
+  if(p==='focus') renderFocus();
 };
-
-window.switchImportSource = function(src){
-  ['Photo','Text','Youtube'].forEach(name => {
-    const keyName = name.toLowerCase();
-    $('srcTab' + name).classList.toggle('active', keyName === src);
-    $('srcPane' + name).classList.toggle('active', keyName === src);
-  });
-  msg('photoMsg', '', '');
-};
-
-/* ---------- photo, text & YouTube import + shared candidate review ---------- */
-function readAndResizeImage(file){
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('讀取圖片失敗'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('無法解析圖片格式'));
-      img.onload = () => {
-        const maxSide = 1600;
-        let w = img.naturalWidth, h = img.naturalHeight;
-        if(w > maxSide || h > maxSide){
-          const ratio = Math.min(maxSide / w, maxSide / h);
-          w = Math.round(w * ratio);
-          h = Math.round(h * ratio);
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
-        const base64 = dataUrl.split(',')[1];
-        resolve({ mimeType: 'image/jpeg', base64, dataUrl, width: w, height: h });
-      };
-      img.src = String(reader.result);
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-async function handlePhotoFile(file){
-  if(!file || !file.type.startsWith('image/')){
-    msg('photoMsg', '請選擇圖片檔案（JPG、PNG 或 WebP）。', 'err');
-    return;
-  }
-  try{
-    preparedImage = await readAndResizeImage(file);
-    $('photoPreview').src = preparedImage.dataUrl;
-    $('photoPreview').style.display = 'inline-block';
-    $('photoMeta').textContent = `${file.name}（已調整為 ${preparedImage.width} × ${preparedImage.height}）`;
-    $('extractBtn').disabled = false;
-    $('clearPhotoBtn').style.display = 'inline-block';
-    msg('photoMsg', '', '');
-  }catch(err){
-    msg('photoMsg', err.message || '圖片處理失敗。', 'err');
-  }
-}
-
-$('dropzone').onclick = () => $('photoInput').click();
-$('dropzone').onkeydown = e => {
-  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('photoInput').click(); }
-};
-$('dropzone').ondragover = e => { e.preventDefault(); $('dropzone').classList.add('dragover'); };
-$('dropzone').ondragleave = () => $('dropzone').classList.remove('dragover');
-$('dropzone').ondrop = e => {
-  e.preventDefault();
-  $('dropzone').classList.remove('dragover');
-  if(e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);
-};
-$('photoInput').onchange = e => {
-  if(e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
-  $('photoInput').value = '';
-};
-$('clearPhotoBtn').onclick = () => {
-  preparedImage = null;
-  $('photoPreview').style.display = 'none';
-  $('photoPreview').src = '';
-  $('photoMeta').textContent = '尚未選擇圖片';
-  $('extractBtn').disabled = true;
-  $('clearPhotoBtn').style.display = 'none';
-  msg('photoMsg', '', '');
-};
-$('clearTextBtn').onclick = () => {
-  $('rawTextInput').value = '';
-  msg('photoMsg', '', '');
-};
-$('clearYtBtn').onclick = () => {
-  $('ytUrlInput').value = '';
-  msg('photoMsg', '', '');
-};
-
-$('apiKeyInput').onchange = e => {
-  try{ localStorage.setItem(KK, e.target.value.trim()); }catch(err){}
-};
-$('modelSelect').onchange = e => {
-  try{ localStorage.setItem(MK, e.target.value); }catch(err){}
-};
-
-function normalizeYouTubeUrl(raw){
-  let u;
-  try{ u = new URL(raw.trim()); }catch(e){ return null; }
-  const host = u.hostname.replace(/^www\.|^m\./, '').toLowerCase();
-  let id = '';
-  if(host === 'youtu.be'){
-    id = u.pathname.split('/').filter(Boolean)[0] || '';
-  } else if(host === 'youtube.com' || host === 'youtube-nocookie.com'){
-    if(u.pathname === '/watch') id = u.searchParams.get('v') || '';
-    else {
-      const m = u.pathname.match(/^\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{6,})/);
-      if(m) id = m[1];
-    }
-  }
-  if(!/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
-  return `https://www.youtube.com/watch?v=${id}`;
-}
-
-function buildExtractionRules(sourceDesc, targetLevel){
-  return [
-    `你是一位日文老師。請從以下${sourceDesc}中，挑出適合「${targetLevel}」學習者複習的單字，整理成陣列。`,
-    '規則：',
-    '1. kanji 填寫常見且正確的漢字表記（動詞與形容詞請還原為辭書形）；若該單字通常只寫假名則留空字串。',
-    '2. kana 必填，一律使用平假名（外來語也請填寫對應讀音，不可留空）。',
-    '3. meaning 必填，使用精簡準確的繁體中文釋義。',
-    '4. note 為選填小補充（例如自他動詞配對、常見搭配或上下文用法提醒），沒有特別需要補充就留空字串。',
-    '5. 同一次擷取內不要重複列出相同單字。'
-  ].join('\n');
-}
-
-async function callGeminiVocabAPI(parts, apiKey, model){
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  const body = {
-    contents: [{ role: 'user', parts }],
-    generationConfig: {
-      responseMimeType: 'application/json',
-      responseSchema: {
-        type: 'ARRAY',
-        items: {
-          type: 'OBJECT',
-          properties: {
-            kanji: { type: 'STRING' },
-            kana: { type: 'STRING' },
-            meaning: { type: 'STRING' },
-            note: { type: 'STRING' }
-          },
-          required: ['kanji', 'kana', 'meaning', 'note']
-        }
-      }
-    }
-  };
-
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey
-    },
-    body: JSON.stringify(body)
-  });
-
-  const data = await res.json().catch(() => ({}));
-  if(!res.ok){
-    const detail = (data && data.error && data.error.message) || `HTTP ${res.status}`;
-    throw new Error(`API 呼叫失敗：${detail}`);
-  }
-  const text = (((data.candidates || [])[0] || {}).content || {}).parts
-    ? data.candidates[0].content.parts.map(p => p.text || '').join('')
-    : '';
-  const parsed = JSON.parse(text);
-  if(!Array.isArray(parsed)) throw new Error('回傳格式不是單字陣列');
-  return parsed;
-}
-
-async function runImportTask(triggerBtn, loadingText, parts){
-  const apiKey = $('apiKeyInput').value.trim();
-  const model = $('modelSelect').value;
-  if(!apiKey){
-    msg('photoMsg', '請先填入你的 Gemini API Key。', 'err');
-    return;
-  }
-  try{ localStorage.setItem(KK, apiKey); }catch(err){}
-
-  triggerBtn.disabled = true;
-  msg('photoMsg', loadingText, '');
-  try{
-    const items = await callGeminiVocabAPI(parts, apiKey, model);
-    if(!items.length){
-      importCandidates = [];
-      renderImportCandidates();
-      msg('photoMsg', '沒有擷取出符合條件的單字，可以換個內容或改選「不限程度」。', 'err');
-      return;
-    }
-    loadImportCandidates(items);
-    msg('photoMsg', `整理完成，共擷取出 ${importCandidates.length} 筆候選單字，請在下方確認後匯入。`, 'ok');
-  }catch(err){
-    msg('photoMsg', err.message || '擷取過程發生錯誤。', 'err');
-  }finally{
-    triggerBtn.disabled = triggerBtn === $('extractBtn') ? !preparedImage : false;
-  }
-}
-
-function loadImportCandidates(rawItems){
-  const existingMap = new Map(words.map(w => [key(w), w]));
-  const seenInBatch = new Set();
-  importCandidates = [];
-
-  rawItems.forEach(item => {
-    const kanji = String((item && item.kanji) || '').trim();
-    const kana = String((item && item.kana) || '').trim();
-    const meaning = String((item && item.meaning) || '').trim();
-    const note = String((item && item.note) || '').trim();
-    if(!kana && !kanji) return;
-
-    const k = key({ kanji, kana });
-    const dupInBank = existingMap.get(k) || null;
-    const dupInBatch = seenInBatch.has(k);
-    seenInBatch.add(k);
-
-    importCandidates.push({
-      kanji,
-      kana,
-      meaning,
-      note,
-      selected: !dupInBank && !dupInBatch && Boolean(kana && meaning)
-    });
-  });
-
-  renderImportCandidates();
-}
-
-function renderImportCandidates(){
-  const section = $('candSection');
-  const list = $('candList');
-  list.innerHTML = '';
-
-  if(!importCandidates.length){
-    section.style.display = 'none';
-    return;
-  }
-  section.style.display = 'block';
-
-  const existingMap = new Map(words.map(w => [key(w), w]));
-  const seen = new Set();
-  let dupCount = 0, selectedCount = 0;
-
-  importCandidates.forEach((cand, idx) => {
-    const k = key(cand);
-    const bankWord = existingMap.get(k);
-    const batchDup = seen.has(k);
-    seen.add(k);
-    const isDup = Boolean(bankWord || batchDup);
-    if(isDup) dupCount++;
-    if(cand.selected) selectedCount++;
-
-    const box = el('div', 'cand-item' + (isDup ? ' is-dup' : ''));
-    const top = el('div', 'cand-top');
-
-    const chkLabel = el('label', 'cand-check');
-    const chk = el('input');
-    chk.type = 'checkbox';
-    chk.checked = Boolean(cand.selected);
-    chk.onchange = () => {
-      cand.selected = chk.checked;
-      updateCandSummary();
-    };
-    chkLabel.appendChild(chk);
-    chkLabel.appendChild(el('span', null, `#${idx + 1} ${cand.kanji || cand.kana || '（未填）'}`));
-    top.appendChild(chkLabel);
-
-    const statusBadge = el(
-      'span',
-      'badge ' + (isDup ? 'dup' : 'new'),
-      bankWord ? `單字庫已存在（原釋義：${bankWord.meaning}）` : (batchDup ? '本批重複' : '新單字')
-    );
-    top.appendChild(statusBadge);
-    box.appendChild(top);
-
-    const grid = el('div', 'cand-grid');
-    [
-      ['漢字（可留空）', 'kanji'],
-      ['平假名（必填）', 'kana'],
-      ['中文意思（必填）', 'meaning'],
-      ['筆記（選填）', 'note']
-    ].forEach(([labelText, field]) => {
-      const lb = el('label', null, labelText);
-      const inp = el('input');
-      inp.type = 'text';
-      inp.value = cand[field];
-      inp.onchange = () => {
-        cand[field] = inp.value.trim();
-        renderImportCandidates();
-      };
-      lb.appendChild(inp);
-      grid.appendChild(lb);
-    });
-    box.appendChild(grid);
-    list.appendChild(box);
-  });
-
-  $('candSummary').textContent = `共擷取 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
-}
-
-function updateCandSummary(){
-  const existingMap = new Map(words.map(w => [key(w), w]));
-  const seen = new Set();
-  let dupCount = 0, selectedCount = 0;
-  importCandidates.forEach(c => {
-    const k = key(c);
-    if(existingMap.has(k) || seen.has(k)) dupCount++;
-    seen.add(k);
-    if(c.selected) selectedCount++;
-  });
-  $('candSummary').textContent = `共擷取 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
-}
-
-$('extractBtn').onclick = () => {
-  if(!preparedImage){
-    msg('photoMsg', '請先選擇一張題本照片。', 'err');
-    return;
-  }
-  const prompt = buildExtractionRules('日文題本或講義照片', $('targetLevelSelect').value);
-  runImportTask($('extractBtn'), '正在辨識照片並整理單字，請稍候…', [
-    { text: prompt },
-    { inline_data: { mime_type: preparedImage.mimeType, data: preparedImage.base64 } }
-  ]);
-};
-
-$('extractTextBtn').onclick = () => {
-  const rawText = $('rawTextInput').value.trim();
-  if(!rawText){
-    msg('photoMsg', '請先貼上要整理單字的日文內容。', 'err');
-    return;
-  }
-  const prompt = buildExtractionRules('日文文字內容', $('targetLevelSelect').value) + '\n\n原文內容：\n' + rawText;
-  runImportTask($('extractTextBtn'), '正在分析文字並整理單字，請稍候…', [
-    { text: prompt }
-  ]);
-};
-
-$('extractYtBtn').onclick = () => {
-  const normalized = normalizeYouTubeUrl($('ytUrlInput').value);
-  if(!normalized){
-    msg('photoMsg', '請輸入有效的公開 YouTube 影片網址（支援 watch?v=、youtu.be/ 或 shorts/）。', 'err');
-    return;
-  }
-  $('ytUrlInput').value = normalized;
-  const prompt = buildExtractionRules('公開 YouTube 日文影片（請直接依音訊與畫面理解，避免自動字幕同音錯字）', $('targetLevelSelect').value);
-  runImportTask($('extractYtBtn'), '正在分析 YouTube 影片並整理單字（依影片長度可能需要數十秒）…', [
-    { file_data: { file_uri: normalized } },
-    { text: prompt }
-  ]);
-};
-
-$('selectNonDupBtn').onclick = () => {
-  const existing = new Set(words.map(key));
-  const seen = new Set();
-  importCandidates.forEach(c => {
-    const k = key(c);
-    const isDup = existing.has(k) || seen.has(k);
-    seen.add(k);
-    c.selected = !isDup && Boolean(c.kana && c.meaning);
-  });
-  renderImportCandidates();
-};
-
-$('unselectAllBtn').onclick = () => {
-  importCandidates.forEach(c => { c.selected = false; });
-  renderImportCandidates();
-};
-
-$('confirmImportBtn').onclick = () => {
-  const day = daysLeft().n;
-  const keys = new Set(words.map(key));
-  let added = 0, skippedDup = 0, skippedInvalid = 0;
-
-  importCandidates.forEach(c => {
-    if(!c.selected) return;
-    const kanji = c.kanji.trim(), kana = c.kana.trim(), meaning = c.meaning.trim(), note = c.note.trim();
-    if(!kana || !meaning){ skippedInvalid++; return; }
-    const w = { kanji, kana, meaning, level: 0, day, note, history: [] };
-    if(keys.has(key(w))){ skippedDup++; return; }
-    keys.add(key(w));
-    words.push(w);
-    added++;
-  });
-
-  if(added === 0 && skippedDup === 0 && skippedInvalid === 0){
-    msg('photoMsg', '目前沒有勾選任何要匯入的單字。', 'err');
-    return;
-  }
-
-  save();
-  renderStats(false);
-  renderImportCandidates();
-  if(!cur && words.length) next();
-
-  const summary = `已匯入 ${added} 個新單字`
-    + (skippedDup ? `，略過重複 ${skippedDup} 個` : '')
-    + (skippedInvalid ? `，略過欄位不完整 ${skippedInvalid} 個` : '')
-    + '。';
-  msg('photoMsg', summary, added > 0 ? 'ok' : 'err');
-};
-
-/* ---------- render ranking ---------- */
-function renderRanking(){
-  const container = $('rankContainer');
-  container.innerHTML = '';
-
-  const rankedWords = words.map(w => {
-    const history = w.history || [];
-    const forgotCount = history.filter(h => h.res === 'no').length;
-    const totalCount = history.length;
-    return { ...w, forgotCount, totalCount };
-  })
-  .filter(w => w.forgotCount > 0)
-  .sort((a, b) => b.forgotCount - a.forgotCount)
-  .slice(0, 10);
-
-  if(rankedWords.length === 0){
-    container.innerHTML = '<p class="small" style="text-align:center;padding:20px 0">目前還沒有「忘記」的練習紀錄喔！繼續加油！</p>';
-    return;
-  }
-
-  const table = el('table', 'rank-table');
-  table.innerHTML = '<thead><tr><th style="text-align:center">名次</th><th>單字（漢字 / 平假名）</th><th>中文意思</th><th style="text-align:right">忘記次數</th></tr></thead><tbody></tbody>';
-  const tbody = table.querySelector('tbody');
-
-  rankedWords.forEach((item, index) => {
-    const tr = el('tr');
-    const isTop3 = index < 3 ? ' top3' : '';
-    const noteBadge = (item.note && item.note.trim()) ? ' 📝' : '';
-    const tdRank = el('td', 'rank-num' + isTop3, '#' + (index + 1));
-    const tdWord = el('td');
-    tdWord.appendChild(el('b', null, item.kanji || item.kana));
-    if(item.kanji) tdWord.appendChild(document.createTextNode(' (' + item.kana + ')'));
-    if(noteBadge) tdWord.appendChild(document.createTextNode(noteBadge));
-    const tdMean = el('td', null, item.meaning);
-    const tdCnt = el('td');
-    tdCnt.style.textAlign = 'right';
-    tdCnt.appendChild(el('span', 'bad-tag', item.forgotCount + ' 次'));
-    tdCnt.appendChild(document.createTextNode(' '));
-    tdCnt.appendChild(el('small', 'small', '(/ ' + item.totalCount + ' 次)'));
-    tr.appendChild(tdRank);
-    tr.appendChild(tdWord);
-    tr.appendChild(tdMean);
-    tr.appendChild(tdCnt);
-    tbody.appendChild(tr);
-  });
-
-  container.appendChild(table);
-}
-
-/* ---------- render bar chart ---------- */
-function renderChart(){
-  const container = $('chartContainer');
-  container.innerHTML = '';
-
-  if(!words.length){
-    container.innerHTML = '<p class="small" style="text-align:center;padding:20px 0">單字庫是空的，尚無統計數據。</p>';
-    return;
-  }
-
-  const counts = [0, 0, 0, 0, 0, 0];
-  words.forEach(w => {
-    const lv = Math.min(5, Math.max(0, w.level || 0));
-    counts[lv]++;
-  });
-
-  const maxCount = Math.max(...counts, 1);
-  const colors = ['#b83a30', '#d96b27', '#e6a100', '#6b7694', '#2d7a57', '#1b5e3a'];
-
-  counts.forEach((count, lv) => {
-    const pct = Math.round((count / words.length) * 100);
-    const barPct = Math.round((count / maxCount) * 100);
-
-    const row = el('div', 'chart-row');
-    const label = el('div', 'chart-label', `Lv. ${lv} (${count}個)`);
-
-    const barBg = el('div', 'chart-bar-bg');
-    const barFill = el('div', 'chart-bar-fill');
-    barFill.style.width = barPct + '%';
-    barFill.style.backgroundColor = colors[lv];
-    barBg.appendChild(barFill);
-
-    const val = el('div', 'chart-value', `${pct}%`);
-
-    row.appendChild(label);
-    row.appendChild(barBg);
-    row.appendChild(val);
-    container.appendChild(row);
-  });
-}
-
-/* ---------- manage list & edit modal ---------- */
-function renderWordManageList(){
-  const container = $('wordListContainer');
-  const kw = ($('searchKw').value || '').trim().toLowerCase();
-  container.innerHTML = '';
-
-  const filtered = words.map((w, idx) => ({ ...w, originalIndex: idx }))
-  .filter(w => {
-    if(!kw) return true;
-    return (w.kanji && w.kanji.toLowerCase().includes(kw)) ||
-           (w.kana && w.kana.toLowerCase().includes(kw)) ||
-           (w.meaning && w.meaning.toLowerCase().includes(kw)) ||
-           (w.note && w.note.toLowerCase().includes(kw));
-  });
-
-  if(filtered.length === 0){
-    container.innerHTML = '<p class="small" style="text-align:center;padding:20px 0">找不到符合條件的單字。</p>';
-    return;
-  }
-
-  filtered.forEach(item => {
-    const div = el('div', 'word-item');
-    const titleText = item.kanji ? `${item.kanji} (${item.kana})` : item.kana;
-
-    const info = el('div', 'word-info');
-    info.appendChild(el('div', 'word-title', titleText));
-    info.appendChild(el('div', 'word-sub', `${item.meaning} ｜ 熟悉度: ${item.level} ｜ day: ${item.day}`));
-    if(item.note && item.note.trim()){
-      info.appendChild(el('div', 'word-note-preview', '📝 ' + item.note.trim().replace(/\n+/g, ' ')));
-    }
-
-    const editBtn = el('button', 'btn ghost sm', '編輯');
-    editBtn.onclick = () => openEditModal(item.originalIndex);
-
-    div.appendChild(info);
-    div.appendChild(editBtn);
-    container.appendChild(div);
-  });
-}
-
-$('searchKw').oninput = renderWordManageList;
-
-function openEditModal(index){
-  const w = words[index];
-  if(!w) return;
-  $('editIndex').value = index;
-  $('editKanji').value = w.kanji || '';
-  $('editKana').value = w.kana || '';
-  $('editMeaning').value = w.meaning || '';
-  $('editLevel').value = w.level;
-  $('editDay').value = w.day;
-  $('editNote').value = w.note || '';
-  $('editModalBg').classList.add('active');
-}
-
-window.closeEditModal = function(){
-  $('editModalBg').classList.remove('active');
-};
-
-$('saveEditBtn').onclick = () => {
-  const index = Number($('editIndex').value);
-  if(index < 0 || index >= words.length) return;
-
-  const kanji = $('editKanji').value.trim();
-  const kana = $('editKana').value.trim();
-  const meaning = $('editMeaning').value.trim();
-  const level = Math.min(5, Math.max(0, Number($('editLevel').value) || 0));
-  const day = Math.max(0, Number($('editDay').value) || 0);
-  const note = $('editNote').value.trim();
-
-  if(!kana || !meaning){
-    alert('請填寫平假名與中文意思！');
-    return;
-  }
-
-  words[index].kanji = kanji;
-  words[index].kana = kana;
-  words[index].meaning = meaning;
-  words[index].level = level;
-  words[index].day = day;
-  words[index].note = note;
-
-  save();
-  renderStats(true);
-  renderWordManageList();
-  closeEditModal();
-  if(cur === words[index]) render();
-  else next();
-};
-
-$('deleteWordBtn').onclick = () => {
-  const index = Number($('editIndex').value);
-  if(index < 0 || index >= words.length) return;
-
-  if(confirm('確定要刪除這個單字嗎？')){
-    words.splice(index, 1);
-    save();
-    renderStats(false);
-    renderWordManageList();
-    closeEditModal();
-    next();
-  }
+window.switchImportSource=function(src){
+  ['Photo','Text','Youtube'].forEach(n=>{const k=n.toLowerCase();$('srcTab'+n).classList.toggle('active',k===src);$('srcPane'+n).classList.toggle('active',k===src);});
+  msg('photoMsg','','');
 };
 
 /* ---------- storage ---------- */
 function load(){
-  try{
-    const w=JSON.parse(localStorage.getItem(WK)||'[]');
-    if(Array.isArray(w)) words=w.filter(x=>x&&x.kana&&x.meaning).map(x=>({...x, note: x.note || ''}));
-  }catch(e){words=[];}
+  try{const w=JSON.parse(localStorage.getItem(WK)||'[]');if(Array.isArray(w)) words=w.filter(x=>x&&x.kana&&x.meaning).map(mk);}catch(e){words=[];}
   try{examStr=localStorage.getItem(EK)||examStr;}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d&&typeof d==='object') daily={goal:Math.max(1,Number(d.goal)||20),log:d.log&&typeof d.log==='object'?d.log:{}};}catch(e){}
   try{$('apiKeyInput').value=localStorage.getItem(KK)||'';}catch(e){}
-  try{
-    const savedModel=localStorage.getItem(MK);
-    if(savedModel && [...$('modelSelect').options].some(o=>o.value===savedModel)){
-      $('modelSelect').value=savedModel;
-    }
-  }catch(e){}
+  try{const m=localStorage.getItem(MK);if(m&&[...$('modelSelect').options].some(o=>o.value===m)) $('modelSelect').value=m;}catch(e){}
 }
 function save(){try{localStorage.setItem(WK,JSON.stringify(words));}catch(e){}}
+function saveDaily(){try{localStorage.setItem(DK,JSON.stringify(daily));}catch(e){}}
 
+/* ---------- exam countdown ---------- */
 function toLocal(s){const p=(s||'').split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):null;}
 function daysLeft(){
-  const e=toLocal(examStr); if(!e) return {n:0,over:false,none:true};
-  const t=new Date(); t.setHours(0,0,0,0);
+  const e=toLocal(examStr);if(!e) return {n:0,over:false,none:true};
+  const t=new Date();t.setHours(0,0,0,0);
   const d=Math.round((e-t)/864e5);
   return {n:Math.max(0,d),over:d<0,none:false};
 }
@@ -1064,87 +462,71 @@ function renderCount(){
   $('daysLabel').textContent=d.over?'考試已結束':(d.n===0?'今天考試':'天後考試');
 }
 
-/* ---------- 統計與可視化進度條 ---------- */
-function renderStats(animate = false){
-  $('total').textContent = words.length;
-  const curAvg = words.length ? (words.reduce((s, w) => s + w.level, 0) / words.length) : 0;
-  const avgEl = $('avg');
-  const barEl = $('avgBar');
-  const deltaEl = $('avgDelta');
+/* ---------- daily goal & streak ---------- */
+function bump(){
+  const k=dstr(new Date());
+  daily.log[k]=(daily.log[k]||0)+1;
+  saveDaily();renderDaily();
+}
+function calcStreak(){
+  const d=new Date();
+  if(!(daily.log[dstr(d)]>0)) d.setDate(d.getDate()-1);
+  let n=0;
+  while(daily.log[dstr(d)]>0){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+function renderDaily(){
+  const c=daily.log[dstr(new Date())]||0;
+  $('todayCnt').textContent=c;
+  $('goalInput').value=daily.goal;
+  const pct=Math.min(100,c/daily.goal*100);
+  $('goalBar').style.width=pct+'%';
+  $('goalBar').style.backgroundColor=c>=daily.goal?'var(--ok)':'var(--accent)';
+  const s=calcStreak();
+  $('streakTxt').textContent=(c>=daily.goal?'🎉 目標達成！ ':'')+'🔥 連續 '+s+' 天';
+}
+$('goalInput').onchange=e=>{daily.goal=Math.min(500,Math.max(1,Number(e.target.value)||20));saveDaily();renderDaily();};
 
-  avgEl.textContent = curAvg.toFixed(2);
-
-  const pct = Math.min(100, Math.max(0, (curAvg / 5) * 100));
-  barEl.style.width = pct + '%';
-  if(curAvg < 1.5) barEl.style.backgroundColor = 'var(--red)';
-  else if(curAvg < 3.5) barEl.style.backgroundColor = 'var(--accent)';
-  else barEl.style.backgroundColor = 'var(--ok)';
-
-  if(animate && lastAvg !== null && Math.abs(curAvg - lastAvg) > 0.0001){
-    const diff = curAvg - lastAvg;
-    const isUp = diff > 0;
-    const sign = isUp ? '▲ +' : '▼ ';
-    const diffText = Math.abs(diff) < 0.01 ? diff.toFixed(3) : diff.toFixed(2);
-
-    avgEl.classList.remove('pop-up', 'pop-down');
-    void avgEl.offsetWidth;
-    avgEl.classList.add(isUp ? 'pop-up' : 'pop-down');
-
-    deltaEl.innerHTML = `<span class="delta-badge ${isUp ? 'up' : 'down'}">${sign}${diffText}</span>`;
-
+/* ---------- stats ---------- */
+function renderStats(animate){
+  $('total').textContent=words.length;
+  const curAvg=words.length?words.reduce((s,w)=>s+w.level,0)/words.length:0;
+  const avgEl=$('avg'),barEl=$('avgBar'),deltaEl=$('avgDelta');
+  avgEl.textContent=curAvg.toFixed(2);
+  barEl.style.width=Math.min(100,Math.max(0,curAvg/5*100))+'%';
+  barEl.style.backgroundColor=curAvg<1.5?'var(--red)':curAvg<3.5?'var(--accent)':'var(--ok)';
+  if(animate&&lastAvg!==null&&Math.abs(curAvg-lastAvg)>1e-4){
+    const diff=curAvg-lastAvg,up=diff>0;
+    avgEl.classList.remove('pop-up','pop-down');void avgEl.offsetWidth;avgEl.classList.add(up?'pop-up':'pop-down');
+    deltaEl.innerHTML='<span class="delta-badge '+(up?'up':'down')+'">'+(up?'▲ +':'▼ ')+(Math.abs(diff)<.01?diff.toFixed(3):diff.toFixed(2))+'</span>';
     clearTimeout(deltaTimer);
-    deltaTimer = setTimeout(() => {
-      avgEl.classList.remove('pop-up', 'pop-down');
-      deltaEl.innerHTML = '';
-    }, 1600);
+    deltaTimer=setTimeout(()=>{avgEl.classList.remove('pop-up','pop-down');deltaEl.innerHTML='';},1600);
   }
-
-  lastAvg = curAvg;
+  lastAvg=curAvg;
 }
 
+/* ---------- card selection ---------- */
 function filterWords(){
-  if(!words.length) return [];
-  let pool = words;
-
-  if(levelFilter !== 'all'){
-    const maxLv = Number(levelFilter);
-    pool = pool.filter(w => w.level <= maxLv);
-  }
-
-  if(isRecentOnly){
-    const currentDay = daysLeft().n;
-    pool = pool.filter(w => typeof w.day === 'number' && w.day >= currentDay && w.day <= currentDay + 1);
-  }
-
-  if(mode === 'kanji'){
-    pool = pool.filter(w => w.kanji && w.kanji.trim() !== '');
-  }
-
+  let pool=words;
+  if(isFocusOnly) pool=pool.filter(w=>w.focus);
+  if(levelFilter!=='all') pool=pool.filter(w=>w.level<=Number(levelFilter));
+  if(isRecentOnly){const n=daysLeft().n;pool=pool.filter(w=>typeof w.day==='number'&&w.day>=n&&w.day<=n+1);}
+  if(mode==='kanji') pool=pool.filter(w=>w.kanji&&w.kanji.trim());
   return pool;
 }
-
 function weight(w){return BASE[w.level]+14/(1+Math.max(0,w.day)/30);}
 function draw(prev){
-  let pool = filterWords();
-
-  if(!pool.length && isRecentOnly){
-    alert('當前組合條件下沒有近期新增的單字，將自動取消「近期新增」篩選。');
-    isRecentOnly = false;
-    $('recentBtn').setAttribute('aria-pressed', 'false');
-    pool = filterWords();
+  let pool=filterWords();
+  if(!pool.length&&isRecentOnly){
+    isRecentOnly=false;$('recentBtn').setAttribute('aria-pressed','false');pool=filterWords();
   }
-
   if(!pool.length) return null;
-  let candidates = pool.length > 1 ? pool.filter(w => w !== prev) : pool;
-  const ws = candidates.map(weight);
-  let r = Math.random() * ws.reduce((a,b)=>a+b, 0);
-  for(let i=0; i<candidates.length; i++){
-    r -= ws[i];
-    if(r <= 0) return candidates[i];
-  }
-  return candidates[candidates.length-1];
+  const cands=pool.length>1?pool.filter(w=>w!==prev):pool;
+  const ws=cands.map(weight);
+  let r=Math.random()*ws.reduce((a,b)=>a+b,0);
+  for(let i=0;i<cands.length;i++){r-=ws[i];if(r<=0) return cands[i];}
+  return cands[cands.length-1];
 }
-
 function pickType(w){
   if(mode==='kanji') return 'kanji';
   if(mode==='kana') return 'kana';
@@ -1153,245 +535,544 @@ function pickType(w){
 function next(){
   cur=words.length?draw(cur):null;
   if(cur) qType=pickType(cur);
-  shown=false; rated=false;
-  noteOpen=false; noteEditing=false;
+  shown=false;rated=false;noteOpen=false;noteEditing=false;
   render();
-  if(cur && qType === 'kana') speak();
+  if(cur&&qType==='kana') speak();
 }
-
 function speak(){
   try{
     if(!('speechSynthesis' in window)||!cur) return;
-    const u=new SpeechSynthesisUtterance(cur.kana);
-    u.lang='ja-JP'; u.rate=.9;
+    const u=new SpeechSynthesisUtterance(cur.kana);u.lang='ja-JP';u.rate=.9;
     const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith('ja'));
     if(v) u.voice=v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    speechSynthesis.cancel();speechSynthesis.speak(u);
   }catch(e){}
 }
+function updateBanner(){
+  const b=$('poolBanner'),n=filterWords().length;
+  const tags=[];if(isFocusOnly) tags.push('只含重點單字');if(isRecentOnly) tags.push('近期新增');
+  if(levelFilter!=='all') tags.push('熟悉度 ≤ '+levelFilter);
+  if(tags.length||n===1){b.style.display='block';b.textContent='目前題庫：'+n+' 個單字（'+(tags.join('、')||'全部')+'）'+(n===1?'｜僅剩 1 個，會重複出現':'');}
+  else b.style.display='none';
+}
 
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function render(){
-  const card=$('card'), act=$('actions'); card.innerHTML=''; act.innerHTML='';
+  const card=$('card'),act=$('actions');card.innerHTML='';act.innerHTML='';
+  updateBanner();
   if(!cur){
     const d=el('div','empty');
-    d.appendChild(el('p',null,'單字庫是空的（或當前篩選條件下沒有符合的單字）。'));
-    const b=el('button','btn','載入範例單字'); b.onclick=()=>{
-      sampleLoad();
-    }; d.appendChild(b); card.appendChild(d); return;
+    d.appendChild(el('p',null,isFocusOnly&&words.length?'重點資料夾是空的，或當前篩選下沒有符合的單字。':'單字庫是空的（或當前篩選條件下沒有符合的單字）。'));
+    if(!words.length){const b=el('button','btn','載入範例單字');b.onclick=sampleLoad;d.appendChild(b);}
+    card.appendChild(d);return;
   }
-  const tag=el('div','tag',qType==='kanji'?'漢字':'平假名'); card.appendChild(tag);
-  const dots=el('span','dots'); for(let i=0;i<5;i++){const x=el('i',i<cur.level?'on':'');dots.appendChild(x);}
-  dots.title='熟悉度 '+cur.level+' / 5'; tag.appendChild(dots);
+  const tag=el('div','tag',qType==='kanji'?'漢字':'平假名');card.appendChild(tag);
+  const dots=el('span','dots');for(let i=0;i<5;i++) dots.appendChild(el('i',i<cur.level?'on':''));
+  dots.title='熟悉度 '+cur.level+' / 5';tag.appendChild(dots);
+  if(cur.focus) tag.appendChild(el('span',null,' ⭐'));
   card.appendChild(el('div','q',qType==='kanji'?cur.kanji:cur.kana));
   if(shown){
     const a=el('div','ans');
-    const other=qType==='kanji'?cur.kana:(cur.kanji||'（沒有漢字）');
-    a.appendChild(el('div','a1',other));
+    a.appendChild(el('div','a1',qType==='kanji'?cur.kana:(cur.kanji||'（沒有漢字）')));
     a.appendChild(el('div','a2',cur.meaning));
-
-    const history = cur.history || [];
-    const hBox = el('div','history-box');
-    const hTitle = el('div','history-title');
+    const history=cur.history||[];
+    const hBox=el('div','history-box'),hTitle=el('div','history-title');
     hTitle.appendChild(el('span',null,'過去複習紀錄'));
-    hTitle.appendChild(el('span',null,'累計次數：' + history.length + ' 次'));
+    hTitle.appendChild(el('span',null,'累計次數：'+history.length+' 次'));
     hBox.appendChild(hTitle);
-
-    if(history.length === 0){
-      hBox.appendChild(el('div', null, '這是第一次進行複習測試。'));
-    } else {
-      const hTags = el('div','history-tags');
-      const recent = history.slice(-5);
-      recent.forEach(item => {
-        let text = '', cls = '';
-        if(item.res === 'no'){ text = '✕ 忘了'; cls = 'no'; }
-        else if(item.res === 'mid'){ text = '△ 有點印象'; cls = 'mid'; }
-        else if(item.res === 'yes'){ text = '◯ 記起來了'; cls = 'yes'; }
-        hTags.appendChild(el('span', 'htag ' + cls, text));
-      });
+    if(!history.length) hBox.appendChild(el('div',null,'這是第一次進行複習測試。'));
+    else{
+      const hTags=el('div','history-tags');
+      const L={no:'✕ 忘了',mid:'△ 有點印象',yes:'◯ 記起來了'};
+      history.slice(-5).forEach(it=>hTags.appendChild(el('span','htag '+it.res,L[it.res]||'')));
       hBox.appendChild(hTags);
     }
-    a.appendChild(hBox);
-
-    card.appendChild(a);
-  }else{
-    card.appendChild(el('div','hint','先試著回想讀音與意思，再查看答案'));
-  }
+    a.appendChild(hBox);card.appendChild(a);
+  }else card.appendChild(el('div','hint','先試著回想讀音與意思，再查看答案'));
 
   if(noteOpen){
-    const nPanel = el('div', 'note-panel');
-    const nHead = el('div', 'note-panel-head');
-    nHead.appendChild(el('span', null, '📝 單字小筆記'));
-
+    const p=el('div','note-panel'),h=el('div','note-panel-head');
+    h.appendChild(el('span',null,'📝 單字小筆記'));
     if(!noteEditing){
-      const editTrigger = el('button', 'btn ghost xs', cur.note && cur.note.trim() ? '編輯筆記' : '寫筆記');
-      editTrigger.onclick = () => { noteEditing = true; render(); };
-      nHead.appendChild(editTrigger);
-      nPanel.appendChild(nHead);
-
-      if(cur.note && cur.note.trim()){
-        nPanel.appendChild(el('div', 'note-content', cur.note));
-      } else {
-        nPanel.appendChild(el('div', 'note-empty', '目前還沒有筆記，點擊右上角「寫筆記」可補充記憶口訣或易混淆提醒。'));
-      }
-    } else {
-      nPanel.appendChild(nHead);
-      const ta = el('textarea', 'note-edit-area');
-      ta.value = cur.note || '';
-      ta.placeholder = '輸入針對這個單字的小補充...';
-      nPanel.appendChild(ta);
-
-      const nActs = el('div', 'note-actions');
-      const cancelBtn = el('button', 'btn ghost xs', '取消');
-      cancelBtn.onclick = () => { noteEditing = false; render(); };
-      const saveBtn = el('button', 'btn xs', '儲存筆記');
-      saveBtn.onclick = () => {
-        cur.note = ta.value.trim();
-        save();
-        noteEditing = false;
-        render();
-      };
-      nActs.appendChild(cancelBtn);
-      nActs.appendChild(saveBtn);
-      nPanel.appendChild(nActs);
+      const t=el('button','btn ghost xs',cur.note&&cur.note.trim()?'編輯筆記':'寫筆記');
+      t.onclick=()=>{noteEditing=true;render();};h.appendChild(t);p.appendChild(h);
+      p.appendChild(cur.note&&cur.note.trim()?el('div','note-content',cur.note):el('div','note-empty','目前還沒有筆記。'));
+    }else{
+      p.appendChild(h);
+      const ta=el('textarea','note-edit-area');ta.value=cur.note||'';p.appendChild(ta);
+      const na=el('div','note-actions');
+      const c=el('button','btn ghost xs','取消');c.onclick=()=>{noteEditing=false;render();};
+      const s=el('button','btn xs','儲存筆記');s.onclick=()=>{cur.note=ta.value.trim();save();noteEditing=false;render();};
+      na.appendChild(c);na.appendChild(s);p.appendChild(na);
     }
-    card.appendChild(nPanel);
+    card.appendChild(p);
   }
 
   const row=el('div','row');
-  const rep=el('button','btn ghost','🔊 重播發音'); rep.onclick=speak; row.appendChild(rep);
-
-  const hasNote = !!(cur.note && cur.note.trim());
-  const noteBtnLabel = noteOpen ? '收起筆記' : (hasNote ? '📝 查看筆記' : '📝 新增筆記');
-  const noteBtn = el('button', 'btn ghost', noteBtnLabel);
-  if(!noteOpen && hasNote){
-    noteBtn.appendChild(el('span', 'has-note-dot'));
-  }
-  noteBtn.onclick = () => {
-    noteOpen = !noteOpen;
-    if(!noteOpen) noteEditing = false;
-    render();
-  };
-  row.appendChild(noteBtn);
-
-  if(!shown){const s=el('button','btn','查看答案'); s.onclick=()=>{shown=true;render();}; row.appendChild(s);}
+  const rep=el('button','btn ghost','🔊 發音');rep.onclick=speak;row.appendChild(rep);
+  const st=el('button','btn star'+(cur.focus?' on':''),cur.focus?'★ 已在重點':'☆ 加入重點');
+  st.onclick=()=>{cur.focus=!cur.focus;save();render();};row.appendChild(st);
+  const hasNote=!!(cur.note&&cur.note.trim());
+  const nb=el('button','btn ghost',noteOpen?'收起筆記':(hasNote?'📝 查看筆記':'📝 新增筆記'));
+  if(!noteOpen&&hasNote) nb.appendChild(el('span','has-note-dot'));
+  nb.onclick=()=>{noteOpen=!noteOpen;if(!noteOpen) noteEditing=false;render();};row.appendChild(nb);
+  if(!shown){const s=el('button','btn','查看答案');s.onclick=()=>{shown=true;render();};row.appendChild(s);}
   act.appendChild(row);
   if(shown){
     const r=el('div','row rate');
     [['no','忘了','熟悉度 −1',-1],['mid','有點印象','維持不變',0],['yes','記起來了','熟悉度 +1',1]].forEach(([c,t,s,d])=>{
-      const b=el('button','btn '+c,t); b.appendChild(el('small',null,s));
-      b.onclick=()=>rate(d, c); r.appendChild(b);
+      const b=el('button','btn '+c,t);b.appendChild(el('small',null,s));b.onclick=()=>rate(d,c);r.appendChild(b);
     });
     act.appendChild(r);
   }
 }
-function rate(d, resType){
-  if(rated||!cur) return; rated=true;
-  cur.level=Math.min(5,Math.max(0,cur.level+d));
-  if(!cur.history) cur.history = [];
-  cur.history.push({ time: Date.now(), res: resType });
-  save(); renderStats(true); next();
+function applyRating(w,d,res){
+  w.level=Math.min(5,Math.max(0,w.level+d));
+  w.history.push({time:Date.now(),res});
+  bump();
+}
+function rate(d,res){
+  if(rated||!cur) return;rated=true;
+  applyRating(cur,d,res);
+  save();renderStats(true);next();
+}
+function sampleLoad(){
+  const keys=new Set(words.map(key));
+  SAMPLE.forEach(([k,h,m,n])=>{const w=mk({kanji:k,kana:h,meaning:m,note:n});if(!keys.has(key(w))) words.push(w);});
+  save();renderStats(false);next();
 }
 
-function msg(id,t,type){const m=$(id);m.textContent=t;m.className='msg '+(type||'');}
-function key(w){return (w.kanji||'')+'|'+w.kana;}
-function sampleLoad(){
-  const day=daysLeft().n; const keys=new Set(words.map(key));
-  SAMPLE.forEach(([k,h,m,n])=>{
-    const w={kanji:k,kana:h,meaning:m,level:0,day,note:n||'',history:[]};
-    if(!keys.has(key(w))) words.push(w);
-  });
-  save(); renderStats(false); next();
-}
+/* ---------- add word ---------- */
 $('addBtn').onclick=()=>{
-  const kanji=$('fKanji').value.trim(), kana=$('fKana').value.trim(), meaning=$('fMeaning').value.trim(), note=$('fNote').value.trim();
+  const kanji=$('fKanji').value.trim(),kana=$('fKana').value.trim(),meaning=$('fMeaning').value.trim(),note=$('fNote').value.trim();
   if(!kana||!meaning){msg('addMsg','請填寫平假名與中文意思。','err');return;}
-  const w={kanji,kana,meaning,level:0,day:daysLeft().n,note,history:[]};
+  const w=mk({kanji,kana,meaning,note});
   if(words.some(x=>key(x)===key(w))){msg('addMsg','這個單字已經在單字庫裡了。','err');return;}
-  words.push(w); save(); renderStats(false);
+  words.push(w);save();renderStats(false);
   ['fKanji','fKana','fMeaning','fNote'].forEach(i=>$(i).value='');
   msg('addMsg','已加入：'+(kanji||kana)+'（'+meaning+'）','ok');
   if(!cur) next();
 };
 
+/* ---------- focus folder ---------- */
+function renderFocus(){
+  const box=$('focusList');box.innerHTML='';
+  const list=words.filter(w=>w.focus);
+  $('focusStartBtn').disabled=!list.length;$('focusQuizBtn').disabled=list.length<1;
+  if(!list.length){box.appendChild(el('p','small','還沒有重點單字。到「複習」頁按 ☆，或在「弱點」頁一鍵加入。'));return;}
+  list.forEach(w=>{
+    const d=el('div','word-item'),info=el('div','word-info');
+    info.appendChild(el('div','word-title',w.kanji?w.kanji+' ('+w.kana+')':w.kana));
+    info.appendChild(el('div','word-sub',w.meaning+' ｜ 熟悉度: '+w.level+' ｜ 忘記 '+forgotCount(w)+' 次'));
+    if(w.note&&w.note.trim()) info.appendChild(el('div','word-note-preview','📝 '+w.note.trim().replace(/\n+/g,' ')));
+    const b=el('button','btn ghost sm','移出');
+    b.onclick=()=>{w.focus=false;save();renderFocus();if(cur===w) render();};
+    d.appendChild(info);d.appendChild(b);box.appendChild(d);
+  });
+}
+function setFocusOnly(v){isFocusOnly=v;$('focusBtn').setAttribute('aria-pressed',v);}
+$('focusBtn').onclick=()=>{setFocusOnly(!isFocusOnly);next();};
+$('focusStartBtn').onclick=()=>{setFocusOnly(true);switchPage('review');next();};
+$('focusQuizBtn').onclick=()=>{$('quizSrc').value='focus';switchPage('quiz');startQuiz();};
+
+/* ---------- quiz ---------- */
+function startQuiz(){
+  const src=$('quizSrc').value,n=Number($('quizNum').value)||10;
+  if(words.length<4){msg('quizMsg','單字庫至少需要 4 個單字才能出選擇題。','err');return;}
+  let pool=words;
+  if(src==='focus') pool=words.filter(w=>w.focus);
+  else if(src==='weak') pool=words.filter(w=>w.level<=2);
+  if(!pool.length){msg('quizMsg','這個範圍內沒有單字。','err');return;}
+  msg('quizMsg','','');
+  const qs=shuffle(pool).slice(0,n).map(w=>{
+    const others=shuffle([...new Set(words.filter(x=>x!==w&&x.meaning!==w.meaning).map(x=>x.meaning))]).slice(0,3);
+    return {w,type:(w.kanji&&Math.random()<.5)?'kanji':'kana',opts:shuffle([w.meaning].concat(others)),picked:null};
+  });
+  quiz={qs,i:0,score:0,wrong:[]};
+  renderQuiz();
+}
+function renderQuiz(){
+  const box=$('quizBox');box.innerHTML='';
+  if(!quiz) return;
+  if(quiz.i>=quiz.qs.length){
+    const d=el('div',null);d.style.cssText='text-align:center;margin-top:18px';
+    d.appendChild(el('div','score',quiz.score+' / '+quiz.qs.length));
+    d.appendChild(el('p','small','答對率 '+Math.round(quiz.score/quiz.qs.length*100)+'%'));
+    if(quiz.wrong.length){
+      d.appendChild(el('p',null,'答錯的單字：'+quiz.wrong.map(w=>w.kanji||w.kana).join('、')));
+      const b=el('button','btn',' ⭐ 把答錯的加入重點複習');
+      b.onclick=()=>{quiz.wrong.forEach(w=>w.focus=true);save();b.disabled=true;b.textContent='已加入重點複習';};
+      d.appendChild(b);
+    }else d.appendChild(el('p',null,'全對！太強了 🎉'));
+    const again=el('div','row');const r=el('button','btn ghost','再測一次');r.onclick=startQuiz;again.appendChild(r);d.appendChild(again);
+    box.appendChild(d);return;
+  }
+  const q=quiz.qs[quiz.i];
+  const card=el('div','card');card.style.marginTop='16px';card.style.minHeight='0';
+  card.appendChild(el('div','tag','第 '+(quiz.i+1)+' / '+quiz.qs.length+' 題'));
+  card.appendChild(el('div','q',q.type==='kanji'?q.w.kanji:q.w.kana));
+  const opts=el('div','opts');
+  q.opts.forEach(o=>{
+    const b=el('button','opt',o);
+    if(q.picked!==null){
+      b.disabled=true;
+      if(o===q.w.meaning) b.classList.add('right');
+      else if(o===q.picked) b.classList.add('wrong');
+    }
+    b.onclick=()=>answerQuiz(o);opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  if(q.picked!==null){
+    const a=el('div','ans');
+    a.appendChild(el('div','a1',q.type==='kanji'?q.w.kana:(q.w.kanji||q.w.kana)));
+    card.appendChild(a);
+    const row=el('div','row');
+    const nb=el('button','btn',quiz.i+1>=quiz.qs.length?'查看成績':'下一題');
+    nb.onclick=()=>{quiz.i++;renderQuiz();};row.appendChild(nb);card.appendChild(row);
+  }
+  box.appendChild(card);
+}
+function answerQuiz(o){
+  const q=quiz.qs[quiz.i];if(q.picked!==null) return;
+  q.picked=o;
+  const ok=o===q.w.meaning;
+  if(ok) quiz.score++;else quiz.wrong.push(q.w);
+  applyRating(q.w,ok?1:-1,ok?'yes':'no');
+  save();renderStats(true);renderQuiz();
+}
+$('quizStartBtn').onclick=startQuiz;
+
+/* ---------- ranking / chart / manage ---------- */
+function rankedList(){
+  return words.map(w=>({w,f:forgotCount(w),t:(w.history||[]).length})).filter(x=>x.f>0).sort((a,b)=>b.f-a.f).slice(0,10);
+}
+function renderRanking(){
+  const c=$('rankContainer');c.innerHTML='';
+  const list=rankedList();
+  $('rankToFocusBtn').style.display=list.length?'inline-block':'none';
+  if(!list.length){c.innerHTML='<p class="small" style="text-align:center;padding:20px 0">目前還沒有「忘記」的練習紀錄喔！繼續加油！</p>';return;}
+  const t=el('table','rank-table');
+  t.innerHTML='<thead><tr><th style="text-align:center">名次</th><th>單字</th><th>中文意思</th><th style="text-align:right">忘記次數</th></tr></thead><tbody></tbody>';
+  const tb=t.querySelector('tbody');
+  list.forEach((x,i)=>{
+    const tr=el('tr');
+    tr.appendChild(el('td','rank-num'+(i<3?' top3':''),'#'+(i+1)));
+    const tw=el('td');tw.appendChild(el('b',null,(x.w.kanji||x.w.kana)+(x.w.focus?' ⭐':'')));
+    if(x.w.kanji) tw.appendChild(document.createTextNode(' ('+x.w.kana+')'));
+    tr.appendChild(tw);tr.appendChild(el('td',null,x.w.meaning));
+    const tc=el('td');tc.style.textAlign='right';
+    tc.appendChild(el('span','bad-tag',x.f+' 次'));tc.appendChild(el('small','small',' (/ '+x.t+')'));
+    tr.appendChild(tc);tb.appendChild(tr);
+  });
+  c.appendChild(t);
+}
+$('rankToFocusBtn').onclick=()=>{rankedList().forEach(x=>x.w.focus=true);save();$('rankToFocusBtn').textContent='已加入重點複習 ✓';};
+
+function renderChart(){
+  const c=$('chartContainer');c.innerHTML='';
+  if(!words.length){c.innerHTML='<p class="small" style="text-align:center;padding:20px 0">單字庫是空的，尚無統計數據。</p>';return;}
+  const counts=[0,0,0,0,0,0];words.forEach(w=>counts[Math.min(5,Math.max(0,w.level||0))]++);
+  const mx=Math.max(...counts,1),colors=['#b83a30','#d96b27','#e6a100','#6b7694','#2d7a57','#1b5e3a'];
+  counts.forEach((n,lv)=>{
+    const row=el('div','chart-row');row.appendChild(el('div','chart-label','Lv.'+lv+' ('+n+')'));
+    const bg=el('div','chart-bar-bg'),f=el('div','chart-bar-fill');
+    f.style.width=Math.round(n/mx*100)+'%';f.style.backgroundColor=colors[lv];bg.appendChild(f);row.appendChild(bg);
+    row.appendChild(el('div','chart-value',Math.round(n/words.length*100)+'%'));c.appendChild(row);
+  });
+}
+function renderWordManageList(){
+  const c=$('wordListContainer'),kw=($('searchKw').value||'').trim().toLowerCase();c.innerHTML='';
+  const f=words.map((w,i)=>({w,i})).filter(({w})=>!kw||[w.kanji,w.kana,w.meaning,w.note].some(s=>s&&s.toLowerCase().includes(kw)));
+  if(!f.length){c.innerHTML='<p class="small" style="text-align:center;padding:20px 0">找不到符合條件的單字。</p>';return;}
+  f.forEach(({w,i})=>{
+    const d=el('div','word-item'),info=el('div','word-info');
+    info.appendChild(el('div','word-title',(w.kanji?w.kanji+' ('+w.kana+')':w.kana)+(w.focus?' ⭐':'')));
+    info.appendChild(el('div','word-sub',w.meaning+' ｜ 熟悉度: '+w.level+' ｜ day: '+w.day));
+    if(w.note&&w.note.trim()) info.appendChild(el('div','word-note-preview','📝 '+w.note.trim().replace(/\n+/g,' ')));
+    const b=el('button','btn ghost sm','編輯');b.onclick=()=>openEditModal(i);
+    d.appendChild(info);d.appendChild(b);c.appendChild(d);
+  });
+}
+$('searchKw').oninput=renderWordManageList;
+function openEditModal(i){
+  const w=words[i];if(!w) return;
+  $('editIndex').value=i;$('editKanji').value=w.kanji||'';$('editKana').value=w.kana||'';$('editMeaning').value=w.meaning||'';
+  $('editLevel').value=w.level;$('editDay').value=w.day;$('editNote').value=w.note||'';$('editFocus').checked=!!w.focus;
+  $('editModalBg').classList.add('active');
+}
+window.closeEditModal=()=>$('editModalBg').classList.remove('active');
+$('editModalBg').onclick=e=>{if(e.target===$('editModalBg')) closeEditModal();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeEditModal();});
+$('saveEditBtn').onclick=()=>{
+  const i=Number($('editIndex').value);if(i<0||i>=words.length) return;
+  const kana=$('editKana').value.trim(),meaning=$('editMeaning').value.trim();
+  if(!kana||!meaning){alert('請填寫平假名與中文意思！');return;}
+  const w=words[i];
+  w.kanji=$('editKanji').value.trim();w.kana=kana;w.meaning=meaning;
+  w.level=Math.min(5,Math.max(0,Number($('editLevel').value)||0));w.day=Math.max(0,Number($('editDay').value)||0);
+  w.note=$('editNote').value.trim();w.focus=$('editFocus').checked;
+  save();renderStats(true);renderWordManageList();closeEditModal();
+  if(cur===w) render();else next();
+};
+$('deleteWordBtn').onclick=()=>{
+  const i=Number($('editIndex').value);if(i<0||i>=words.length) return;
+  if(confirm('確定要刪除這個單字嗎？')){words.splice(i,1);save();renderStats(false);renderWordManageList();closeEditModal();next();}
+};
+
+/* ---------- JSON backup ---------- */
+function download(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('jsonExportBtn').onclick=()=>{
+  if(!words.length){msg('jsonMsg','單字庫是空的，沒有可備份的資料。','err');return;}
+  const data={app:'KotobaMate',version:2,exportedAt:new Date().toISOString(),exam:examStr,daily,words};
+  download('kotoba-mate-backup-'+dstr(new Date())+'.json',JSON.stringify(data,null,1),'application/json');
+  msg('jsonMsg','已匯出 '+words.length+' 個單字（含熟悉度、複習紀錄、重點標記、每日紀錄）。','ok');
+};
+$('jsonImportBtn').onclick=()=>$('jsonFile').click();
+$('jsonFile').onchange=e=>{
+  const f=e.target.files[0];if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(String(rd.result));
+      if(!d||d.app!=='KotobaMate'||!Array.isArray(d.words)) throw new Error('bad');
+      const list=d.words.filter(x=>x&&x.kana&&x.meaning).map(mk);
+      if(!confirm('將以備份中的 '+list.length+' 個單字覆蓋目前的 '+words.length+' 個單字，確定嗎？')){return;}
+      words=list;
+      if(d.exam){examStr=d.exam;try{localStorage.setItem(EK,examStr);}catch(err){}}
+      if(d.daily&&d.daily.log) daily={goal:Math.max(1,Number(d.daily.goal)||20),log:d.daily.log};
+      save();saveDaily();renderCount();renderDaily();renderStats(false);cur=null;next();
+      msg('jsonMsg','還原完成：'+list.length+' 個單字（含複習紀錄與重點標記）。','ok');
+    }catch(err){msg('jsonMsg','還原失敗：不是有效的 Kotoba Mate 備份檔。','err');}
+    $('jsonFile').value='';
+  };
+  rd.readAsText(f,'utf-8');
+};
+
+/* ---------- CSV ---------- */
 function parseCSV(text){
-  text=text.replace(/^\uFEFF/,''); const rows=[]; let row=[],f='',q=false;
+  text=text.replace(/^\uFEFF/,'');const rows=[];let row=[],f='',q=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
-    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
     else if(c==='"') q=true;
     else if(c===','){row.push(f);f='';}
-    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(f);f=''; if(row.some(x=>x.trim()!==''))rows.push(row); row=[]; }
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n') i++;row.push(f);f='';if(row.some(x=>x.trim()!=='')) rows.push(row);row=[];}
     else f+=c;
   }
-  row.push(f); if(row.some(x=>x.trim()!==''))rows.push(row);
+  row.push(f);if(row.some(x=>x.trim()!=='')) rows.push(row);
   return rows;
 }
 function esc(s){s=String(s==null?'':s);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 $('exportBtn').onclick=()=>{
   if(!words.length){msg('csvMsg','單字庫是空的，沒有可匯出的資料。','err');return;}
-  const lines=['漢字,ひらがな,意味,熟悉度,day,筆記'].concat(
-    words.map(w=>[w.kanji,w.kana,w.meaning,w.level,w.day,w.note||''].map(esc).join(','))
-  );
-  const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='vocab.csv';
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  msg('csvMsg','已匯出 '+words.length+' 個單字（含筆記欄位）。','ok');
+  const lines=['漢字,ひらがな,意味,熟悉度,day,筆記,重點,歷史'].concat(
+    words.map(w=>[w.kanji,w.kana,w.meaning,w.level,w.day,w.note||'',w.focus?1:0,JSON.stringify(w.history||[])].map(esc).join(',')));
+  download('vocab.csv','\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');
+  msg('csvMsg','已匯出 '+words.length+' 個單字（含筆記、重點、歷史紀錄）。','ok');
 };
 $('importBtn').onclick=()=>$('file').click();
 $('file').onchange=e=>{
-  const f=e.target.files[0]; if(!f) return;
+  const f=e.target.files[0];if(!f) return;
   const rd=new FileReader();
-  rd.onload=()=>{ try{importCSV(String(rd.result));}catch(err){msg('csvMsg','讀取失敗：檔案格式不正確。','err');} $('file').value=''; };
+  rd.onload=()=>{try{importCSV(String(rd.result));}catch(err){msg('csvMsg','讀取失敗：檔案格式不正確。','err');}$('file').value='';};
   rd.onerror=()=>msg('csvMsg','讀取檔案時發生錯誤。','err');
   rd.readAsText(f,'utf-8');
 };
 function importCSV(text){
   const rows=parseCSV(text);
   if(rows.length<2){msg('csvMsg','CSV 沒有資料列，請確認第一列是欄位名稱。','err');return;}
-  const H=rows[0].map(h=>h.trim().toLowerCase());
-  const idx=names=>H.findIndex(h=>names.includes(h));
-  const iK=idx(['漢字','kanji']), iH=idx(['ひらがな','平假名','hiragana','kana']),
-        iM=idx(['意味','中文意思','meaning']), iL=idx(['熟悉度','level']),
-        iD=idx(['day','天數']), iN=idx(['筆記','note','notes','備註']);
+  const H=rows[0].map(h=>h.trim().toLowerCase()),idx=n=>H.findIndex(h=>n.includes(h));
+  const iK=idx(['漢字','kanji']),iH=idx(['ひらがな','平假名','hiragana','kana']),iM=idx(['意味','中文意思','meaning']),
+        iL=idx(['熟悉度','level']),iD=idx(['day','天數']),iN=idx(['筆記','note','notes','備註']),
+        iF=idx(['重點','focus']),iHi=idx(['歷史','history']);
   if(iH<0||iM<0){msg('csvMsg','缺少必要欄位：需要「ひらがな／平假名」與「意味／中文意思」。','err');return;}
-  const defaultDay=daysLeft().n, keys=new Set(words.map(key)); let added=0,dup=0; const errs=[];
+  const defDay=daysLeft().n,keys=new Set(words.map(key));let added=0,dup=0;const errs=[];
   rows.slice(1).forEach((r,i)=>{
-    const n=i+2, g=j=>j>=0?(r[j]||'').trim():'';
-    const dayVal = iD>=0 && g(iD)!=='' ? Number(g(iD)) : defaultDay;
-    const noteVal = iN>=0 ? (r[iN]||'').trim() : '';
-    const w={kanji:g(iK),kana:g(iH),meaning:g(iM),level:0,day:isNaN(dayVal)?defaultDay:dayVal,note:noteVal,history:[]};
+    const n=i+2,g=j=>j>=0?(r[j]||'').trim():'';
+    const dv=iD>=0&&g(iD)!==''?Number(g(iD)):defDay;
+    let hist=[];
+    if(iHi>=0&&g(iHi)){try{const h=JSON.parse(g(iHi));if(Array.isArray(h)) hist=h.filter(x=>x&&['no','mid','yes'].includes(x.res)).map(x=>({time:Number(x.time)||Date.now(),res:x.res}));}catch(err){errs.push('第 '+n+' 列：歷史欄位不是有效 JSON（已忽略歷史）');}}
+    const w=mk({kanji:g(iK),kana:g(iH),meaning:g(iM),day:isNaN(dv)?defDay:dv,note:iN>=0?(r[iN]||'').trim():'',focus:['1','true','yes','是'].includes(g(iF).toLowerCase()),history:hist});
     if(!w.kana||!w.meaning){errs.push('第 '+n+' 列：平假名或中文意思為空');return;}
     const lv=g(iL);
-    if(lv!==''){const v=Number(lv); if(!Number.isInteger(v)||v<0||v>5){errs.push('第 '+n+' 列：熟悉度必須是 0～5 的整數（「'+lv+'」）');return;} w.level=v;}
+    if(lv!==''){const v=Number(lv);if(!Number.isInteger(v)||v<0||v>5){errs.push('第 '+n+' 列：熟悉度必須是 0～5 的整數');return;}w.level=v;}
     if(keys.has(key(w))){dup++;return;}
-    keys.add(key(w)); words.push(w); added++;
+    keys.add(key(w));words.push(w);added++;
   });
-  save(); renderStats(false);
-  let t='新增 '+added+' 個單字，略過重複 '+dup+' 個'+(errs.length?'，有問題的資料 '+errs.length+' 列未匯入：\n'+errs.slice(0,8).join('\n')+(errs.length>8?'\n…':''):'。');
-  msg('csvMsg',t,errs.length&&!added?'err':'ok');
+  save();renderStats(false);
+  msg('csvMsg','新增 '+added+' 個單字，略過重複 '+dup+' 個'+(errs.length?'，注意 '+errs.length+' 筆：\n'+errs.slice(0,8).join('\n'):'。'),errs.length&&!added?'err':'ok');
   if(!cur&&words.length) next();
 }
 
-$('modeSelect').onchange=e=>{
-  mode = e.target.value;
-  next();
+/* ---------- Gemini import (photo / text / YouTube) ---------- */
+function readAndResizeImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('讀取圖片失敗'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('無法解析圖片格式'));
+      img.onload=()=>{
+        const max=1600;let w=img.naturalWidth,h=img.naturalHeight;
+        if(w>max||h>max){const r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+        const dataUrl=cv.toDataURL('image/jpeg',.86);
+        resolve({mimeType:'image/jpeg',base64:dataUrl.split(',')[1],dataUrl,width:w,height:h});
+      };
+      img.src=String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function handlePhotoFile(file){
+  if(!file||!file.type.startsWith('image/')){msg('photoMsg','請選擇圖片檔案。','err');return;}
+  try{
+    preparedImage=await readAndResizeImage(file);
+    $('photoPreview').src=preparedImage.dataUrl;$('photoPreview').style.display='inline-block';
+    $('photoMeta').textContent=file.name+'（已調整為 '+preparedImage.width+' × '+preparedImage.height+'）';
+    $('extractBtn').disabled=false;$('clearPhotoBtn').style.display='inline-block';msg('photoMsg','','');
+  }catch(err){msg('photoMsg',err.message||'圖片處理失敗。','err');}
+}
+$('dropzone').onclick=()=>$('photoInput').click();
+$('dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('photoInput').click();}};
+$('dropzone').ondragover=e=>{e.preventDefault();$('dropzone').classList.add('dragover');};
+$('dropzone').ondragleave=()=>$('dropzone').classList.remove('dragover');
+$('dropzone').ondrop=e=>{e.preventDefault();$('dropzone').classList.remove('dragover');if(e.dataTransfer.files&&e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);};
+$('photoInput').onchange=e=>{if(e.target.files&&e.target.files[0]) handlePhotoFile(e.target.files[0]);$('photoInput').value='';};
+$('clearPhotoBtn').onclick=()=>{
+  preparedImage=null;$('photoPreview').style.display='none';$('photoPreview').src='';
+  $('photoMeta').textContent='尚未選擇圖片';$('extractBtn').disabled=true;$('clearPhotoBtn').style.display='none';msg('photoMsg','','');
 };
-$('levelSelect').onchange=e=>{
-  levelFilter = e.target.value;
-  next();
+$('clearTextBtn').onclick=()=>{$('rawTextInput').value='';msg('photoMsg','','');};
+$('clearYtBtn').onclick=()=>{$('ytUrlInput').value='';msg('photoMsg','','');};
+$('apiKeyInput').onchange=e=>{try{localStorage.setItem(KK,e.target.value.trim());}catch(err){}};
+$('modelSelect').onchange=e=>{try{localStorage.setItem(MK,e.target.value);}catch(err){}};
+
+function normalizeYouTubeUrl(raw){
+  let u;try{u=new URL(raw.trim());}catch(e){return null;}
+  const host=u.hostname.replace(/^www\.|^m\./,'').toLowerCase();let id='';
+  if(host==='youtu.be') id=u.pathname.split('/').filter(Boolean)[0]||'';
+  else if(host==='youtube.com'||host==='youtube-nocookie.com'){
+    if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+    else{const m=u.pathname.match(/^\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{6,})/);if(m) id=m[1];}
+  }
+  return /^[A-Za-z0-9_-]{6,}$/.test(id)?'https://www.youtube.com/watch?v='+id:null;
+}
+function buildExtractionRules(src,level){
+  return ['你是一位日文老師。請從以下'+src+'中，挑出適合「'+level+'」學習者複習的單字，整理成陣列。','規則：',
+    '1. kanji 填寫常見且正確的漢字表記（動詞與形容詞請還原為辭書形）；若該單字通常只寫假名則留空字串。',
+    '2. kana 必填，一律使用平假名（外來語也請填寫對應讀音，不可留空）。',
+    '3. meaning 必填，使用精簡準確的繁體中文釋義。',
+    '4. note 為選填小補充（自他動詞配對、常見搭配等），沒有就留空字串。',
+    '5. 同一次擷取內不要重複列出相同單字。'].join('\n');
+}
+async function callGeminiVocabAPI(parts,apiKey,model){
+  const endpoint='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent';
+  const body={contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{kanji:{type:'STRING'},kana:{type:'STRING'},meaning:{type:'STRING'},note:{type:'STRING'}},required:['kanji','kana','meaning','note']}}}};
+  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify(body)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error('API 呼叫失敗：'+((data&&data.error&&data.error.message)||'HTTP '+res.status));
+  const c=((data.candidates||[])[0]||{}).content;
+  const text=c&&c.parts?c.parts.map(p=>p.text||'').join(''):'';
+  const parsed=JSON.parse(text);
+  if(!Array.isArray(parsed)) throw new Error('回傳格式不是單字陣列');
+  return parsed;
+}
+async function runImportTask(btn,loading,parts){
+  const apiKey=$('apiKeyInput').value.trim(),model=$('modelSelect').value;
+  if(!apiKey){msg('photoMsg','請先填入你的 Gemini API Key。','err');return;}
+  try{localStorage.setItem(KK,apiKey);}catch(err){}
+  btn.disabled=true;msg('photoMsg',loading,'');
+  try{
+    const items=await callGeminiVocabAPI(parts,apiKey,model);
+    if(!items.length){importCandidates=[];renderImportCandidates();msg('photoMsg','沒有擷取出符合條件的單字，可以換個內容或改選「不限程度」。','err');return;}
+    loadImportCandidates(items);
+    msg('photoMsg','整理完成，共 '+importCandidates.length+' 筆候選單字，請在下方確認後匯入。','ok');
+  }catch(err){msg('photoMsg',err.message||'擷取過程發生錯誤。','err');}
+  finally{btn.disabled=btn===$('extractBtn')?!preparedImage:false;}
+}
+function loadImportCandidates(raw){
+  const ex=new Set(words.map(key)),seen=new Set();importCandidates=[];
+  raw.forEach(it=>{
+    const kanji=String((it&&it.kanji)||'').trim(),kana=String((it&&it.kana)||'').trim(),meaning=String((it&&it.meaning)||'').trim(),note=String((it&&it.note)||'').trim();
+    if(!kana&&!kanji) return;
+    const k=key({kanji,kana}),dup=ex.has(k)||seen.has(k);seen.add(k);
+    importCandidates.push({kanji,kana,meaning,note,selected:!dup&&Boolean(kana&&meaning)});
+  });
+  renderImportCandidates();
+}
+function renderImportCandidates(){
+  const sec=$('candSection'),list=$('candList');list.innerHTML='';
+  if(!importCandidates.length){sec.style.display='none';return;}
+  sec.style.display='block';
+  const exMap=new Map(words.map(w=>[key(w),w])),seen=new Set();
+  importCandidates.forEach((c,idx)=>{
+    const k=key(c),bank=exMap.get(k),bd=seen.has(k);seen.add(k);
+    const isDup=Boolean(bank||bd);
+    const box=el('div','cand-item'+(isDup?' is-dup':'')),top=el('div','cand-top');
+    const cl=el('label','cand-check'),chk=el('input');chk.type='checkbox';chk.checked=Boolean(c.selected);
+    chk.onchange=()=>{c.selected=chk.checked;updateCandSummary();};
+    cl.appendChild(chk);cl.appendChild(el('span',null,'#'+(idx+1)+' '+(c.kanji||c.kana||'（未填）')));top.appendChild(cl);
+    top.appendChild(el('span','badge '+(isDup?'dup':'new'),bank?'單字庫已存在（原釋義：'+bank.meaning+'）':(bd?'本批重複':'新單字')));
+    box.appendChild(top);
+    const grid=el('div','cand-grid');
+    [['漢字（可留空）','kanji'],['平假名（必填）','kana'],['中文意思（必填）','meaning'],['筆記（選填）','note']].forEach(([lt,f])=>{
+      const lb=el('label',null,lt),inp=el('input');inp.type='text';inp.value=c[f];
+      inp.onchange=()=>{c[f]=inp.value.trim();renderImportCandidates();};lb.appendChild(inp);grid.appendChild(lb);
+    });
+    box.appendChild(grid);list.appendChild(box);
+  });
+  updateCandSummary();
+}
+function updateCandSummary(){
+  const ex=new Set(words.map(key)),seen=new Set();let d=0,s=0;
+  importCandidates.forEach(c=>{const k=key(c);if(ex.has(k)||seen.has(k)) d++;seen.add(k);if(c.selected) s++;});
+  $('candSummary').textContent='共擷取 '+importCandidates.length+' 筆｜重複 '+d+' 筆｜已勾選 '+s+' 筆';
+}
+$('extractBtn').onclick=()=>{
+  if(!preparedImage){msg('photoMsg','請先選擇一張題本照片。','err');return;}
+  runImportTask($('extractBtn'),'正在辨識照片並整理單字，請稍候…',[{text:buildExtractionRules('日文題本或講義照片',$('targetLevelSelect').value)},{inline_data:{mime_type:preparedImage.mimeType,data:preparedImage.base64}}]);
 };
-$('recentBtn').onclick=()=>{
-  isRecentOnly = !isRecentOnly;
-  $('recentBtn').setAttribute('aria-pressed', isRecentOnly);
-  next();
+$('extractTextBtn').onclick=()=>{
+  const t=$('rawTextInput').value.trim();
+  if(!t){msg('photoMsg','請先貼上要整理單字的日文內容。','err');return;}
+  runImportTask($('extractTextBtn'),'正在分析文字並整理單字，請稍候…',[{text:buildExtractionRules('日文文字內容',$('targetLevelSelect').value)+'\n\n原文內容：\n'+t}]);
 };
-$('examDate').onchange=e=>{
-  examStr=e.target.value; try{localStorage.setItem(EK,examStr);}catch(err){} renderCount();
+$('extractYtBtn').onclick=()=>{
+  const u=normalizeYouTubeUrl($('ytUrlInput').value);
+  if(!u){msg('photoMsg','請輸入有效的公開 YouTube 影片網址。','err');return;}
+  $('ytUrlInput').value=u;
+  runImportTask($('extractYtBtn'),'正在分析 YouTube 影片並整理單字（可能需要數十秒）…',[{file_data:{file_uri:u}},{text:buildExtractionRules('公開 YouTube 日文影片（請直接依音訊與畫面理解，避免自動字幕同音錯字）',$('targetLevelSelect').value)}]);
 };
+$('selectNonDupBtn').onclick=()=>{
+  const ex=new Set(words.map(key)),seen=new Set();
+  importCandidates.forEach(c=>{const k=key(c),d=ex.has(k)||seen.has(k);seen.add(k);c.selected=!d&&Boolean(c.kana&&c.meaning);});
+  renderImportCandidates();
+};
+$('unselectAllBtn').onclick=()=>{importCandidates.forEach(c=>c.selected=false);renderImportCandidates();};
+$('confirmImportBtn').onclick=()=>{
+  const keys=new Set(words.map(key));let added=0,dup=0,bad=0,any=false;
+  importCandidates.forEach(c=>{
+    if(!c.selected) return;any=true;
+    if(!c.kana||!c.meaning){bad++;return;}
+    const w=mk(c);if(keys.has(key(w))){dup++;return;}
+    keys.add(key(w));words.push(w);added++;
+  });
+  if(!any){msg('photoMsg','目前沒有勾選任何要匯入的單字。','err');return;}
+  save();renderStats(false);renderImportCandidates();if(!cur&&words.length) next();
+  msg('photoMsg','已匯入 '+added+' 個新單字'+(dup?'，略過重複 '+dup+' 個':'')+(bad?'，略過欄位不完整 '+bad+' 個':'')+'。',added>0?'ok':'err');
+};
+
+/* ---------- controls ---------- */
+$('modeSelect').onchange=e=>{mode=e.target.value;next();};
+$('levelSelect').onchange=e=>{levelFilter=e.target.value;next();};
+$('recentBtn').onclick=()=>{isRecentOnly=!isRecentOnly;$('recentBtn').setAttribute('aria-pressed',isRecentOnly);next();};
+$('examDate').onchange=e=>{examStr=e.target.value||examStr;try{localStorage.setItem(EK,examStr);}catch(err){}renderCount();};
 if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=()=>{};
 
-load(); renderCount(); renderStats(false); next();
+load();renderCount();renderDaily();renderStats(false);next();
 })();
 </script>
 </body>

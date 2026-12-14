@@ -97,7 +97,7 @@ summary{cursor:pointer;padding:12px 0;font-weight:500}
 details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 details>div{padding-bottom:16px}
 label{display:block;font-size:14px;margin-top:8px;color:var(--ink2)}
-input[type=text],input[type=password],input[type=number],select:not(.select-input),textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px;background:#fff;color:var(--ink)}
+input[type=text],input[type=url],input[type=password],input[type=number],select:not(.select-input),textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px;background:#fff;color:var(--ink)}
 textarea{resize:vertical;min-height:64px}
 .msg{margin-top:10px;font-size:14px;white-space:pre-line}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
 .empty{padding:20px 0}
@@ -131,10 +131,15 @@ textarea{resize:vertical;min-height:64px}
 .chart-bar-fill{background:var(--accent);height:100%;border-radius:7px;transition:width 0.4s ease}
 .chart-value{width:70px;text-align:right;font-weight:700;color:var(--ink)}
 
-/* 照片匯入頁面樣式 */
+/* 智慧匯入（照片 / 文字 / YouTube）樣式 */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:540px){.grid-2{grid-template-columns:1fr}}
-.dropzone{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#f8f9fc;cursor:pointer;transition:border-color .2s,background .2s}
+.source-tabs{display:flex;gap:8px;margin:14px 0 8px;flex-wrap:wrap}
+.source-tabs button{flex:1;min-width:120px;border:1px solid var(--line);background:#f8f9fc;color:var(--ink2);font:inherit;font-size:14px;font-weight:700;padding:8px 10px;border-radius:10px;cursor:pointer}
+.source-tabs button.active{border-color:var(--accent);background:var(--accent);color:#fff}
+.source-pane{display:none}
+.source-pane.active{display:block}
+.dropzone{margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#f8f9fc;cursor:pointer;transition:border-color .2s,background .2s}
 .dropzone.dragover{border-color:var(--accent);background:#eef2fb}
 .preview-img{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line);margin-top:12px;display:none}
 .cand-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
@@ -167,7 +172,7 @@ textarea{resize:vertical;min-height:64px}
 
 <nav class="nav-tabs" role="tablist">
   <button id="tabReview" class="active" onclick="switchPage('review')">🎴 單字卡複習</button>
-  <button id="tabImport" onclick="switchPage('import')">📷 照片匯入</button>
+  <button id="tabImport" onclick="switchPage('import')">📥 智慧匯入</button>
   <button id="tabRanking" onclick="switchPage('ranking')">📊 弱點排行榜</button>
   <button id="tabChart" onclick="switchPage('chart')">📈 熟悉度分析</button>
   <button id="tabManage" onclick="switchPage('manage')">✏️ 編輯單字庫</button>
@@ -239,11 +244,11 @@ textarea{resize:vertical;min-height:64px}
   </details>
 </div>
 
-<!-- 分頁 2：照片匯入（確認與重複檢查） -->
+<!-- 分頁 2：智慧匯入（照片 / 文字 / YouTube 連結） -->
 <div id="pageImport" class="page">
   <div class="rank-card">
-    <h2 style="margin:0 0 6px;font-size:20px;font-family:var(--serif)">題本照片辨識匯入</h2>
-    <p class="small" style="margin:0 0 12px">上傳一張日文題本或講義照片，辨識出單字與繁體中文釋義後，可逐筆編修並自動比對單字庫重複項再儲存。</p>
+    <h2 style="margin:0 0 6px;font-size:20px;font-family:var(--serif)">智慧擷取單字匯入</h2>
+    <p class="small" style="margin:0 0 12px">選擇題本照片、貼上日文文章或輸入公開 YouTube 網址，擷取出的單字都會進入下方同一份確認清單，編修並檢查重複後再儲存。</p>
 
     <div class="grid-2">
       <label>Gemini API Key（僅存於本機瀏覽器）
@@ -266,22 +271,54 @@ textarea{resize:vertical;min-height:64px}
       </select>
     </label>
 
-    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="選擇題本照片">
-      <div>點擊選擇題本照片，或將圖片拖曳至此（支援 JPG / PNG / WebP）</div>
-      <div class="small" id="photoMeta" style="margin-top:4px">尚未選擇圖片</div>
-      <img id="photoPreview" class="preview-img" alt="題本照片預覽">
-      <input type="file" id="photoInput" accept="image/*" hidden>
+    <div class="source-tabs" role="tablist" aria-label="匯入來源">
+      <button type="button" id="srcTabPhoto" class="active" onclick="switchImportSource('photo')">📷 題本照片</button>
+      <button type="button" id="srcTabText" onclick="switchImportSource('text')">📝 貼上文字</button>
+      <button type="button" id="srcTabYoutube" onclick="switchImportSource('youtube')">▶️ YouTube 連結</button>
     </div>
 
-    <div class="row" style="justify-content:flex-start">
-      <button class="btn" id="extractBtn" disabled>開始辨識單字</button>
-      <button class="btn ghost" id="clearPhotoBtn" style="display:none">清除照片</button>
+    <!-- 來源 A：照片 -->
+    <div id="srcPanePhoto" class="source-pane active">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="選擇題本照片">
+        <div>點擊選擇題本照片，或將圖片拖曳至此（支援 JPG / PNG / WebP）</div>
+        <div class="small" id="photoMeta" style="margin-top:4px">尚未選擇圖片</div>
+        <img id="photoPreview" class="preview-img" alt="題本照片預覽">
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </div>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" id="extractBtn" disabled>開始辨識照片</button>
+        <button class="btn ghost" id="clearPhotoBtn" style="display:none">清除照片</button>
+      </div>
     </div>
+
+    <!-- 來源 B：貼上文字 -->
+    <div id="srcPaneText" class="source-pane">
+      <label>貼上日文段落、新聞或例句
+        <textarea id="rawTextInput" style="min-height:140px" placeholder="把想整理單字的日文文章、對話或講義文字貼在這裡..."></textarea>
+      </label>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" id="extractTextBtn">從文字整理單字</button>
+        <button class="btn ghost" id="clearTextBtn">清空文字</button>
+      </div>
+    </div>
+
+    <!-- 來源 C：YouTube 連結 -->
+    <div id="srcPaneYoutube" class="source-pane">
+      <label>公開 YouTube 影片網址
+        <input type="url" id="ytUrlInput" placeholder="https://www.youtube.com/watch?v=... 或 https://youtu.be/..." autocomplete="off">
+      </label>
+      <p class="small" style="margin:6px 0 0">直接交由 Gemini 依影片音訊與畫面整理單字，並自動校正同音錯字。影片需設為公開；較長影片會消耗較多 token 額度。</p>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" id="extractYtBtn">從影片整理單字</button>
+        <button class="btn ghost" id="clearYtBtn">清空網址</button>
+      </div>
+    </div>
+
     <div class="msg" id="photoMsg"></div>
   </div>
 
   <div id="candSection" class="rank-card" style="display:none;margin-top:14px">
-    <h3 style="margin:0 0 4px;font-size:18px;font-family:var(--serif)">確認辨識結果</h3>
+    <h3 style="margin:0 0 4px;font-size:18px;font-family:var(--serif)">確認擷取結果</h3>
     <p class="small" style="margin:0">重複單字依「漢字｜平假名」比對，已自動取消勾選；你可以直接修改任何欄位。</p>
     <div class="cand-toolbar">
       <span class="small" id="candSummary"></span>
@@ -400,7 +437,16 @@ window.switchPage = function(pName){
   }
 };
 
-/* ---------- photo import & shared candidate review ---------- */
+window.switchImportSource = function(src){
+  ['Photo','Text','Youtube'].forEach(name => {
+    const keyName = name.toLowerCase();
+    $('srcTab' + name).classList.toggle('active', keyName === src);
+    $('srcPane' + name).classList.toggle('active', keyName === src);
+  });
+  msg('photoMsg', '', '');
+};
+
+/* ---------- photo, text & YouTube import + shared candidate review ---------- */
 function readAndResizeImage(file){
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -473,6 +519,14 @@ $('clearPhotoBtn').onclick = () => {
   $('clearPhotoBtn').style.display = 'none';
   msg('photoMsg', '', '');
 };
+$('clearTextBtn').onclick = () => {
+  $('rawTextInput').value = '';
+  msg('photoMsg', '', '');
+};
+$('clearYtBtn').onclick = () => {
+  $('ytUrlInput').value = '';
+  msg('photoMsg', '', '');
+};
 
 $('apiKeyInput').onchange = e => {
   try{ localStorage.setItem(KK, e.target.value.trim()); }catch(err){}
@@ -481,26 +535,40 @@ $('modelSelect').onchange = e => {
   try{ localStorage.setItem(MK, e.target.value); }catch(err){}
 };
 
-async function extractWordsFromImage(imgObj, apiKey, model, targetLevel){
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  const prompt = [
-    `你是一位日文老師。請辨識這張日文題本或講義照片中的文字，挑出適合「${targetLevel}」學習者複習的單字，整理成陣列。`,
-    '規則：',
-    '1. kanji 填寫常見漢字表記（動詞與形容詞請還原為辭書形）；若該單字通常只寫假名則留空字串。',
-    '2. kana 必填，一律使用平假名（外來語也請轉寫成對應假名或原外來語讀音，不可留空）。',
-    '3. meaning 必填，使用精簡準確的繁體中文釋義。',
-    '4. note 為選填小補充（例如自他動詞配對、常見搭配或易混淆提醒），沒有特別需要補充就留空字串。',
-    '5. 同一張圖片內不要重複列出相同單字。'
-  ].join('\n');
+function normalizeYouTubeUrl(raw){
+  let u;
+  try{ u = new URL(raw.trim()); }catch(e){ return null; }
+  const host = u.hostname.replace(/^www\.|^m\./, '').toLowerCase();
+  let id = '';
+  if(host === 'youtu.be'){
+    id = u.pathname.split('/').filter(Boolean)[0] || '';
+  } else if(host === 'youtube.com' || host === 'youtube-nocookie.com'){
+    if(u.pathname === '/watch') id = u.searchParams.get('v') || '';
+    else {
+      const m = u.pathname.match(/^\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{6,})/);
+      if(m) id = m[1];
+    }
+  }
+  if(!/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
+  return `https://www.youtube.com/watch?v=${id}`;
+}
 
+function buildExtractionRules(sourceDesc, targetLevel){
+  return [
+    `你是一位日文老師。請從以下${sourceDesc}中，挑出適合「${targetLevel}」學習者複習的單字，整理成陣列。`,
+    '規則：',
+    '1. kanji 填寫常見且正確的漢字表記（動詞與形容詞請還原為辭書形）；若該單字通常只寫假名則留空字串。',
+    '2. kana 必填，一律使用平假名（外來語也請填寫對應讀音，不可留空）。',
+    '3. meaning 必填，使用精簡準確的繁體中文釋義。',
+    '4. note 為選填小補充（例如自他動詞配對、常見搭配或上下文用法提醒），沒有特別需要補充就留空字串。',
+    '5. 同一次擷取內不要重複列出相同單字。'
+  ].join('\n');
+}
+
+async function callGeminiVocabAPI(parts, apiKey, model){
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const body = {
-    contents: [{
-      role: 'user',
-      parts: [
-        { text: prompt },
-        { inline_data: { mime_type: imgObj.mimeType, data: imgObj.base64 } }
-      ]
-    }],
+    contents: [{ role: 'user', parts }],
     generationConfig: {
       responseMimeType: 'application/json',
       responseSchema: {
@@ -541,7 +609,34 @@ async function extractWordsFromImage(imgObj, apiKey, model, targetLevel){
   return parsed;
 }
 
-// 共用確認清單入口：之後新增 YouTube 或貼上文字來源，只要傳入 [{kanji, kana, meaning, note}] 即可
+async function runImportTask(triggerBtn, loadingText, parts){
+  const apiKey = $('apiKeyInput').value.trim();
+  const model = $('modelSelect').value;
+  if(!apiKey){
+    msg('photoMsg', '請先填入你的 Gemini API Key。', 'err');
+    return;
+  }
+  try{ localStorage.setItem(KK, apiKey); }catch(err){}
+
+  triggerBtn.disabled = true;
+  msg('photoMsg', loadingText, '');
+  try{
+    const items = await callGeminiVocabAPI(parts, apiKey, model);
+    if(!items.length){
+      importCandidates = [];
+      renderImportCandidates();
+      msg('photoMsg', '沒有擷取出符合條件的單字，可以換個內容或改選「不限程度」。', 'err');
+      return;
+    }
+    loadImportCandidates(items);
+    msg('photoMsg', `整理完成，共擷取出 ${importCandidates.length} 筆候選單字，請在下方確認後匯入。`, 'ok');
+  }catch(err){
+    msg('photoMsg', err.message || '擷取過程發生錯誤。', 'err');
+  }finally{
+    triggerBtn.disabled = triggerBtn === $('extractBtn') ? !preparedImage : false;
+  }
+}
+
 function loadImportCandidates(rawItems){
   const existingMap = new Map(words.map(w => [key(w), w]));
   const seenInBatch = new Set();
@@ -640,7 +735,7 @@ function renderImportCandidates(){
     list.appendChild(box);
   });
 
-  $('candSummary').textContent = `共辨識 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
+  $('candSummary').textContent = `共擷取 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
 }
 
 function updateCandSummary(){
@@ -653,40 +748,45 @@ function updateCandSummary(){
     seen.add(k);
     if(c.selected) selectedCount++;
   });
-  $('candSummary').textContent = `共辨識 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
+  $('candSummary').textContent = `共擷取 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
 }
 
-$('extractBtn').onclick = async () => {
-  const apiKey = $('apiKeyInput').value.trim();
-  const model = $('modelSelect').value;
-  const targetLevel = $('targetLevelSelect').value;
-  if(!apiKey){
-    msg('photoMsg', '請先填入你的 Gemini API Key。', 'err');
-    return;
-  }
+$('extractBtn').onclick = () => {
   if(!preparedImage){
     msg('photoMsg', '請先選擇一張題本照片。', 'err');
     return;
   }
-  try{ localStorage.setItem(KK, apiKey); }catch(err){}
+  const prompt = buildExtractionRules('日文題本或講義照片', $('targetLevelSelect').value);
+  runImportTask($('extractBtn'), '正在辨識照片並整理單字，請稍候…', [
+    { text: prompt },
+    { inline_data: { mime_type: preparedImage.mimeType, data: preparedImage.base64 } }
+  ]);
+};
 
-  $('extractBtn').disabled = true;
-  msg('photoMsg', '正在辨識照片並整理單字，請稍候…', '');
-  try{
-    const items = await extractWordsFromImage(preparedImage, apiKey, model, targetLevel);
-    if(!items.length){
-      importCandidates = [];
-      renderImportCandidates();
-      msg('photoMsg', '這張照片沒有辨識出符合條件的單字，可以換一張較清晰的照片或改選「不限程度」。', 'err');
-      return;
-    }
-    loadImportCandidates(items);
-    msg('photoMsg', `辨識完成，共整理出 ${importCandidates.length} 筆候選單字，請在下方確認後匯入。`, 'ok');
-  }catch(err){
-    msg('photoMsg', err.message || '辨識過程發生錯誤。', 'err');
-  }finally{
-    $('extractBtn').disabled = !preparedImage;
+$('extractTextBtn').onclick = () => {
+  const rawText = $('rawTextInput').value.trim();
+  if(!rawText){
+    msg('photoMsg', '請先貼上要整理單字的日文內容。', 'err');
+    return;
   }
+  const prompt = buildExtractionRules('日文文字內容', $('targetLevelSelect').value) + '\n\n原文內容：\n' + rawText;
+  runImportTask($('extractTextBtn'), '正在分析文字並整理單字，請稍候…', [
+    { text: prompt }
+  ]);
+};
+
+$('extractYtBtn').onclick = () => {
+  const normalized = normalizeYouTubeUrl($('ytUrlInput').value);
+  if(!normalized){
+    msg('photoMsg', '請輸入有效的公開 YouTube 影片網址（支援 watch?v=、youtu.be/ 或 shorts/）。', 'err');
+    return;
+  }
+  $('ytUrlInput').value = normalized;
+  const prompt = buildExtractionRules('公開 YouTube 日文影片（請直接依音訊與畫面理解，避免自動字幕同音錯字）', $('targetLevelSelect').value);
+  runImportTask($('extractYtBtn'), '正在分析 YouTube 影片並整理單字（依影片長度可能需要數十秒）…', [
+    { file_data: { file_uri: normalized } },
+    { text: prompt }
+  ]);
 };
 
 $('selectNonDupBtn').onclick = () => {

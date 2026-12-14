@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d2a4a;--ink2:#4a5675;--paper:#e9edf3;--card:#fff;--line:#c9d1df;--accent:#2f4b8f;--red:#b83a30;--ok:#2d7a57;
+:root{--ink:#1d2a4a;--ink2:#4a5675;--paper:#e9edf3;--card:#fff;--line:#c9d1df;--accent:#2f4b8f;--red:#b83a30;--ok:#2d7a57;--warn:#9a6700;
 --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
@@ -70,7 +70,6 @@ h1 small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;co
 .htag.yes{background:#e6f4ea;color:var(--ok)}
 .hint{color:var(--ink2);font-size:14px;margin-top:20px}
 
-/* 手動展開筆記區樣式 */
 .note-panel{margin-top:14px;padding:12px;background:#f8f9fc;border:1px solid var(--line);border-radius:10px;text-align:left;animation:in .2s ease}
 .note-panel-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
 .note-content{font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word;line-height:1.5}
@@ -98,7 +97,7 @@ summary{cursor:pointer;padding:12px 0;font-weight:500}
 details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 details>div{padding-bottom:16px}
 label{display:block;font-size:14px;margin-top:8px;color:var(--ink2)}
-input[type=text],input[type=number],textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px;background:#fff;color:var(--ink)}
 textarea{resize:vertical;min-height:64px}
 .msg{margin-top:10px;font-size:14px;white-space:pre-line}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
 .empty{padding:20px 0}
@@ -132,6 +131,27 @@ textarea{resize:vertical;min-height:64px}
 .chart-bar-fill{background:var(--accent);height:100%;border-radius:7px;transition:width 0.4s ease}
 .chart-value{width:70px;text-align:right;font-weight:700;color:var(--ink)}
 
+/* 照片匯入頁面樣式 */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr}}
+.dropzone{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#f8f9fc;cursor:pointer;transition:border-color .2s,background .2s}
+.dropzone.dragover{border-color:var(--accent);background:#eef2fb}
+.preview-img{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line);margin-top:12px;display:none}
+.cand-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.cand-list{display:flex;flex-direction:column;gap:10px}
+.cand-item{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.cand-item.is-dup{border-color:#e6c267;background:#fffdf4}
+.cand-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.cand-check{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.cand-check input{width:auto;margin:0}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.badge.new{background:#e6f4ea;color:var(--ok)}
+.badge.dup{background:#fff1cc;color:var(--warn)}
+.cand-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:540px){.cand-grid{grid-template-columns:1fr}}
+.cand-grid label{margin-top:2px;font-size:12px}
+.cand-grid input{padding:6px 8px;font-size:14px}
+
 @media(prefers-reduced-motion:reduce){.ans,.note-panel,.chart-bar-fill,.avg-bar-fill,.stats b,.delta-badge{animation:none;transition:none}}
 </style>
 </head>
@@ -147,6 +167,7 @@ textarea{resize:vertical;min-height:64px}
 
 <nav class="nav-tabs" role="tablist">
   <button id="tabReview" class="active" onclick="switchPage('review')">🎴 單字卡複習</button>
+  <button id="tabImport" onclick="switchPage('import')">📷 照片匯入</button>
   <button id="tabRanking" onclick="switchPage('ranking')">📊 弱點排行榜</button>
   <button id="tabChart" onclick="switchPage('chart')">📈 熟悉度分析</button>
   <button id="tabManage" onclick="switchPage('manage')">✏️ 編輯單字庫</button>
@@ -218,7 +239,65 @@ textarea{resize:vertical;min-height:64px}
   </details>
 </div>
 
-<!-- 分頁 2：弱點排行榜 -->
+<!-- 分頁 2：照片匯入（確認與重複檢查） -->
+<div id="pageImport" class="page">
+  <div class="rank-card">
+    <h2 style="margin:0 0 6px;font-size:20px;font-family:var(--serif)">題本照片辨識匯入</h2>
+    <p class="small" style="margin:0 0 12px">上傳一張日文題本或講義照片，辨識出單字與繁體中文釋義後，可逐筆編修並自動比對單字庫重複項再儲存。</p>
+
+    <div class="grid-2">
+      <label>Gemini API Key（僅存於本機瀏覽器）
+        <input type="password" id="apiKeyInput" placeholder="貼上 AIza... 開頭的 API Key" autocomplete="off">
+      </label>
+      <label>目標程度
+        <select id="targetLevelSelect">
+          <option value="JLPT N2">JLPT N2（預設）</option>
+          <option value="JLPT N3">JLPT N3</option>
+          <option value="JLPT N1">JLPT N1</option>
+          <option value="全部值得背的日文單字">不限程度（全部擷取）</option>
+        </select>
+      </label>
+    </div>
+    <label>模型選擇
+      <select id="modelSelect">
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen（快速、支援免費額度）</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（輕量省額度）</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+      </select>
+    </label>
+
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="選擇題本照片">
+      <div>點擊選擇題本照片，或將圖片拖曳至此（支援 JPG / PNG / WebP）</div>
+      <div class="small" id="photoMeta" style="margin-top:4px">尚未選擇圖片</div>
+      <img id="photoPreview" class="preview-img" alt="題本照片預覽">
+      <input type="file" id="photoInput" accept="image/*" hidden>
+    </div>
+
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn" id="extractBtn" disabled>開始辨識單字</button>
+      <button class="btn ghost" id="clearPhotoBtn" style="display:none">清除照片</button>
+    </div>
+    <div class="msg" id="photoMsg"></div>
+  </div>
+
+  <div id="candSection" class="rank-card" style="display:none;margin-top:14px">
+    <h3 style="margin:0 0 4px;font-size:18px;font-family:var(--serif)">確認辨識結果</h3>
+    <p class="small" style="margin:0">重複單字依「漢字｜平假名」比對，已自動取消勾選；你可以直接修改任何欄位。</p>
+    <div class="cand-toolbar">
+      <span class="small" id="candSummary"></span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn ghost xs" id="selectNonDupBtn">只勾選新單字</button>
+        <button class="btn ghost xs" id="unselectAllBtn">全部取消</button>
+      </div>
+    </div>
+    <div id="candList" class="cand-list"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button class="btn" id="confirmImportBtn">匯入勾選的單字</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分頁 3：弱點排行榜 -->
 <div id="pageRanking" class="page">
   <div class="rank-card">
     <h2 style="margin:0 0 12px;font-size:20px;font-family:var(--serif)">錯最多次的單字 TOP 10</h2>
@@ -227,7 +306,7 @@ textarea{resize:vertical;min-height:64px}
   </div>
 </div>
 
-<!-- 分頁 3：熟悉度柱狀分析圖 -->
+<!-- 分頁 4：熟悉度柱狀分析圖 -->
 <div id="pageChart" class="page">
   <div class="rank-card">
     <h2 style="margin:0 0 8px;font-size:20px;font-family:var(--serif)">熟悉度分佈統計</h2>
@@ -236,7 +315,7 @@ textarea{resize:vertical;min-height:64px}
   </div>
 </div>
 
-<!-- 分頁 4：編輯單字庫 -->
+<!-- 分頁 5：編輯單字庫 -->
 <div id="pageManage" class="page">
   <div class="rank-card">
     <h2 style="margin:0 0 12px;font-size:20px;font-family:var(--serif)">搜尋與編輯單字</h2>
@@ -275,7 +354,7 @@ textarea{resize:vertical;min-height:64px}
 
 <script>
 (function(){
-const WK='kotobaMate.words', EK='kotobaMate.exam';
+const WK='kotobaMate.words', EK='kotobaMate.exam', KK='kotobaMate.geminiKey', MK='kotobaMate.geminiModel';
 const BASE=[100,80,60,40,20,5];
 const SAMPLE=[
  ['締切','しめきり','截止日期','注意「締」的寫法，常與「申し込み」連用'],
@@ -290,10 +369,11 @@ let words=[], examStr='2026-12-06', mode='mix', levelFilter='all', isRecentOnly=
 let cur=null, qType='kana', shown=false, rated=false;
 let noteOpen=false, noteEditing=false;
 let lastAvg=null, deltaTimer=null;
+let preparedImage=null, importCandidates=[];
 
 /* ---------- page switch ---------- */
 window.switchPage = function(pName){
-  ['Review','Ranking','Chart','Manage'].forEach(name => {
+  ['Review','Import','Ranking','Chart','Manage'].forEach(name => {
     $('page' + name).classList.remove('active');
     $('tab' + name).classList.remove('active');
   });
@@ -301,6 +381,10 @@ window.switchPage = function(pName){
   if(pName === 'review'){
     $('pageReview').classList.add('active');
     $('tabReview').classList.add('active');
+  } else if(pName === 'import'){
+    $('pageImport').classList.add('active');
+    $('tabImport').classList.add('active');
+    if(importCandidates.length) renderImportCandidates();
   } else if(pName === 'ranking'){
     $('pageRanking').classList.add('active');
     $('tabRanking').classList.add('active');
@@ -314,6 +398,345 @@ window.switchPage = function(pName){
     $('tabManage').classList.add('active');
     renderWordManageList();
   }
+};
+
+/* ---------- photo import & shared candidate review ---------- */
+function readAndResizeImage(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('讀取圖片失敗'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('無法解析圖片格式'));
+      img.onload = () => {
+        const maxSide = 1600;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if(w > maxSide || h > maxSide){
+          const ratio = Math.min(maxSide / w, maxSide / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+        const base64 = dataUrl.split(',')[1];
+        resolve({ mimeType: 'image/jpeg', base64, dataUrl, width: w, height: h });
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhotoFile(file){
+  if(!file || !file.type.startsWith('image/')){
+    msg('photoMsg', '請選擇圖片檔案（JPG、PNG 或 WebP）。', 'err');
+    return;
+  }
+  try{
+    preparedImage = await readAndResizeImage(file);
+    $('photoPreview').src = preparedImage.dataUrl;
+    $('photoPreview').style.display = 'inline-block';
+    $('photoMeta').textContent = `${file.name}（已調整為 ${preparedImage.width} × ${preparedImage.height}）`;
+    $('extractBtn').disabled = false;
+    $('clearPhotoBtn').style.display = 'inline-block';
+    msg('photoMsg', '', '');
+  }catch(err){
+    msg('photoMsg', err.message || '圖片處理失敗。', 'err');
+  }
+}
+
+$('dropzone').onclick = () => $('photoInput').click();
+$('dropzone').onkeydown = e => {
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('photoInput').click(); }
+};
+$('dropzone').ondragover = e => { e.preventDefault(); $('dropzone').classList.add('dragover'); };
+$('dropzone').ondragleave = () => $('dropzone').classList.remove('dragover');
+$('dropzone').ondrop = e => {
+  e.preventDefault();
+  $('dropzone').classList.remove('dragover');
+  if(e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);
+};
+$('photoInput').onchange = e => {
+  if(e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
+  $('photoInput').value = '';
+};
+$('clearPhotoBtn').onclick = () => {
+  preparedImage = null;
+  $('photoPreview').style.display = 'none';
+  $('photoPreview').src = '';
+  $('photoMeta').textContent = '尚未選擇圖片';
+  $('extractBtn').disabled = true;
+  $('clearPhotoBtn').style.display = 'none';
+  msg('photoMsg', '', '');
+};
+
+$('apiKeyInput').onchange = e => {
+  try{ localStorage.setItem(KK, e.target.value.trim()); }catch(err){}
+};
+$('modelSelect').onchange = e => {
+  try{ localStorage.setItem(MK, e.target.value); }catch(err){}
+};
+
+async function extractWordsFromImage(imgObj, apiKey, model, targetLevel){
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const prompt = [
+    `你是一位日文老師。請辨識這張日文題本或講義照片中的文字，挑出適合「${targetLevel}」學習者複習的單字，整理成陣列。`,
+    '規則：',
+    '1. kanji 填寫常見漢字表記（動詞與形容詞請還原為辭書形）；若該單字通常只寫假名則留空字串。',
+    '2. kana 必填，一律使用平假名（外來語也請轉寫成對應假名或原外來語讀音，不可留空）。',
+    '3. meaning 必填，使用精簡準確的繁體中文釋義。',
+    '4. note 為選填小補充（例如自他動詞配對、常見搭配或易混淆提醒），沒有特別需要補充就留空字串。',
+    '5. 同一張圖片內不要重複列出相同單字。'
+  ].join('\n');
+
+  const body = {
+    contents: [{
+      role: 'user',
+      parts: [
+        { text: prompt },
+        { inline_data: { mime_type: imgObj.mimeType, data: imgObj.base64 } }
+      ]
+    }],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            kanji: { type: 'STRING' },
+            kana: { type: 'STRING' },
+            meaning: { type: 'STRING' },
+            note: { type: 'STRING' }
+          },
+          required: ['kanji', 'kana', 'meaning', 'note']
+        }
+      }
+    }
+  };
+
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok){
+    const detail = (data && data.error && data.error.message) || `HTTP ${res.status}`;
+    throw new Error(`API 呼叫失敗：${detail}`);
+  }
+  const text = (((data.candidates || [])[0] || {}).content || {}).parts
+    ? data.candidates[0].content.parts.map(p => p.text || '').join('')
+    : '';
+  const parsed = JSON.parse(text);
+  if(!Array.isArray(parsed)) throw new Error('回傳格式不是單字陣列');
+  return parsed;
+}
+
+// 共用確認清單入口：之後新增 YouTube 或貼上文字來源，只要傳入 [{kanji, kana, meaning, note}] 即可
+function loadImportCandidates(rawItems){
+  const existingMap = new Map(words.map(w => [key(w), w]));
+  const seenInBatch = new Set();
+  importCandidates = [];
+
+  rawItems.forEach(item => {
+    const kanji = String((item && item.kanji) || '').trim();
+    const kana = String((item && item.kana) || '').trim();
+    const meaning = String((item && item.meaning) || '').trim();
+    const note = String((item && item.note) || '').trim();
+    if(!kana && !kanji) return;
+
+    const k = key({ kanji, kana });
+    const dupInBank = existingMap.get(k) || null;
+    const dupInBatch = seenInBatch.has(k);
+    seenInBatch.add(k);
+
+    importCandidates.push({
+      kanji,
+      kana,
+      meaning,
+      note,
+      selected: !dupInBank && !dupInBatch && Boolean(kana && meaning)
+    });
+  });
+
+  renderImportCandidates();
+}
+
+function renderImportCandidates(){
+  const section = $('candSection');
+  const list = $('candList');
+  list.innerHTML = '';
+
+  if(!importCandidates.length){
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+
+  const existingMap = new Map(words.map(w => [key(w), w]));
+  const seen = new Set();
+  let dupCount = 0, selectedCount = 0;
+
+  importCandidates.forEach((cand, idx) => {
+    const k = key(cand);
+    const bankWord = existingMap.get(k);
+    const batchDup = seen.has(k);
+    seen.add(k);
+    const isDup = Boolean(bankWord || batchDup);
+    if(isDup) dupCount++;
+    if(cand.selected) selectedCount++;
+
+    const box = el('div', 'cand-item' + (isDup ? ' is-dup' : ''));
+    const top = el('div', 'cand-top');
+
+    const chkLabel = el('label', 'cand-check');
+    const chk = el('input');
+    chk.type = 'checkbox';
+    chk.checked = Boolean(cand.selected);
+    chk.onchange = () => {
+      cand.selected = chk.checked;
+      updateCandSummary();
+    };
+    chkLabel.appendChild(chk);
+    chkLabel.appendChild(el('span', null, `#${idx + 1} ${cand.kanji || cand.kana || '（未填）'}`));
+    top.appendChild(chkLabel);
+
+    const statusBadge = el(
+      'span',
+      'badge ' + (isDup ? 'dup' : 'new'),
+      bankWord ? `單字庫已存在（原釋義：${bankWord.meaning}）` : (batchDup ? '本批重複' : '新單字')
+    );
+    top.appendChild(statusBadge);
+    box.appendChild(top);
+
+    const grid = el('div', 'cand-grid');
+    [
+      ['漢字（可留空）', 'kanji'],
+      ['平假名（必填）', 'kana'],
+      ['中文意思（必填）', 'meaning'],
+      ['筆記（選填）', 'note']
+    ].forEach(([labelText, field]) => {
+      const lb = el('label', null, labelText);
+      const inp = el('input');
+      inp.type = 'text';
+      inp.value = cand[field];
+      inp.onchange = () => {
+        cand[field] = inp.value.trim();
+        renderImportCandidates();
+      };
+      lb.appendChild(inp);
+      grid.appendChild(lb);
+    });
+    box.appendChild(grid);
+    list.appendChild(box);
+  });
+
+  $('candSummary').textContent = `共辨識 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
+}
+
+function updateCandSummary(){
+  const existingMap = new Map(words.map(w => [key(w), w]));
+  const seen = new Set();
+  let dupCount = 0, selectedCount = 0;
+  importCandidates.forEach(c => {
+    const k = key(c);
+    if(existingMap.has(k) || seen.has(k)) dupCount++;
+    seen.add(k);
+    if(c.selected) selectedCount++;
+  });
+  $('candSummary').textContent = `共辨識 ${importCandidates.length} 筆｜重複 ${dupCount} 筆｜已勾選 ${selectedCount} 筆`;
+}
+
+$('extractBtn').onclick = async () => {
+  const apiKey = $('apiKeyInput').value.trim();
+  const model = $('modelSelect').value;
+  const targetLevel = $('targetLevelSelect').value;
+  if(!apiKey){
+    msg('photoMsg', '請先填入你的 Gemini API Key。', 'err');
+    return;
+  }
+  if(!preparedImage){
+    msg('photoMsg', '請先選擇一張題本照片。', 'err');
+    return;
+  }
+  try{ localStorage.setItem(KK, apiKey); }catch(err){}
+
+  $('extractBtn').disabled = true;
+  msg('photoMsg', '正在辨識照片並整理單字，請稍候…', '');
+  try{
+    const items = await extractWordsFromImage(preparedImage, apiKey, model, targetLevel);
+    if(!items.length){
+      importCandidates = [];
+      renderImportCandidates();
+      msg('photoMsg', '這張照片沒有辨識出符合條件的單字，可以換一張較清晰的照片或改選「不限程度」。', 'err');
+      return;
+    }
+    loadImportCandidates(items);
+    msg('photoMsg', `辨識完成，共整理出 ${importCandidates.length} 筆候選單字，請在下方確認後匯入。`, 'ok');
+  }catch(err){
+    msg('photoMsg', err.message || '辨識過程發生錯誤。', 'err');
+  }finally{
+    $('extractBtn').disabled = !preparedImage;
+  }
+};
+
+$('selectNonDupBtn').onclick = () => {
+  const existing = new Set(words.map(key));
+  const seen = new Set();
+  importCandidates.forEach(c => {
+    const k = key(c);
+    const isDup = existing.has(k) || seen.has(k);
+    seen.add(k);
+    c.selected = !isDup && Boolean(c.kana && c.meaning);
+  });
+  renderImportCandidates();
+};
+
+$('unselectAllBtn').onclick = () => {
+  importCandidates.forEach(c => { c.selected = false; });
+  renderImportCandidates();
+};
+
+$('confirmImportBtn').onclick = () => {
+  const day = daysLeft().n;
+  const keys = new Set(words.map(key));
+  let added = 0, skippedDup = 0, skippedInvalid = 0;
+
+  importCandidates.forEach(c => {
+    if(!c.selected) return;
+    const kanji = c.kanji.trim(), kana = c.kana.trim(), meaning = c.meaning.trim(), note = c.note.trim();
+    if(!kana || !meaning){ skippedInvalid++; return; }
+    const w = { kanji, kana, meaning, level: 0, day, note, history: [] };
+    if(keys.has(key(w))){ skippedDup++; return; }
+    keys.add(key(w));
+    words.push(w);
+    added++;
+  });
+
+  if(added === 0 && skippedDup === 0 && skippedInvalid === 0){
+    msg('photoMsg', '目前沒有勾選任何要匯入的單字。', 'err');
+    return;
+  }
+
+  save();
+  renderStats(false);
+  renderImportCandidates();
+  if(!cur && words.length) next();
+
+  const summary = `已匯入 ${added} 個新單字`
+    + (skippedDup ? `，略過重複 ${skippedDup} 個` : '')
+    + (skippedInvalid ? `，略過欄位不完整 ${skippedInvalid} 個` : '')
+    + '。';
+  msg('photoMsg', summary, added > 0 ? 'ok' : 'err');
 };
 
 /* ---------- render ranking ---------- */
@@ -344,9 +767,21 @@ function renderRanking(){
     const tr = el('tr');
     const isTop3 = index < 3 ? ' top3' : '';
     const noteBadge = (item.note && item.note.trim()) ? ' 📝' : '';
-    const wordDisplay = item.kanji ? '<b>' + item.kanji + '</b> (' + item.kana + ')' + noteBadge : '<b>' + item.kana + '</b>' + noteBadge;
-    
-    tr.innerHTML = '<td class="rank-num' + isTop3 + '">#' + (index + 1) + '</td><td>' + wordDisplay + '</td><td>' + item.meaning + '</td><td style="text-align:right"><span class="bad-tag">' + item.forgotCount + ' 次</span> <small class="small">(/ ' + item.totalCount + ' 次)</small></td>';
+    const tdRank = el('td', 'rank-num' + isTop3, '#' + (index + 1));
+    const tdWord = el('td');
+    tdWord.appendChild(el('b', null, item.kanji || item.kana));
+    if(item.kanji) tdWord.appendChild(document.createTextNode(' (' + item.kana + ')'));
+    if(noteBadge) tdWord.appendChild(document.createTextNode(noteBadge));
+    const tdMean = el('td', null, item.meaning);
+    const tdCnt = el('td');
+    tdCnt.style.textAlign = 'right';
+    tdCnt.appendChild(el('span', 'bad-tag', item.forgotCount + ' 次'));
+    tdCnt.appendChild(document.createTextNode(' '));
+    tdCnt.appendChild(el('small', 'small', '(/ ' + item.totalCount + ' 次)'));
+    tr.appendChild(tdRank);
+    tr.appendChild(tdWord);
+    tr.appendChild(tdMean);
+    tr.appendChild(tdCnt);
     tbody.appendChild(tr);
   });
 
@@ -378,13 +813,13 @@ function renderChart(){
 
     const row = el('div', 'chart-row');
     const label = el('div', 'chart-label', `Lv. ${lv} (${count}個)`);
-    
+
     const barBg = el('div', 'chart-bar-bg');
     const barFill = el('div', 'chart-bar-fill');
     barFill.style.width = barPct + '%';
     barFill.style.backgroundColor = colors[lv];
     barBg.appendChild(barFill);
-    
+
     const val = el('div', 'chart-value', `${pct}%`);
 
     row.appendChild(label);
@@ -417,14 +852,14 @@ function renderWordManageList(){
   filtered.forEach(item => {
     const div = el('div', 'word-item');
     const titleText = item.kanji ? `${item.kanji} (${item.kana})` : item.kana;
-    
+
     const info = el('div', 'word-info');
     info.appendChild(el('div', 'word-title', titleText));
     info.appendChild(el('div', 'word-sub', `${item.meaning} ｜ 熟悉度: ${item.level} ｜ day: ${item.day}`));
     if(item.note && item.note.trim()){
       info.appendChild(el('div', 'word-note-preview', '📝 ' + item.note.trim().replace(/\n+/g, ' ')));
     }
-    
+
     const editBtn = el('button', 'btn ghost sm', '編輯');
     editBtn.onclick = () => openEditModal(item.originalIndex);
 
@@ -501,10 +936,17 @@ $('deleteWordBtn').onclick = () => {
 /* ---------- storage ---------- */
 function load(){
   try{
-    const w=JSON.parse(localStorage.getItem(WK)||'[]'); 
+    const w=JSON.parse(localStorage.getItem(WK)||'[]');
     if(Array.isArray(w)) words=w.filter(x=>x&&x.kana&&x.meaning).map(x=>({...x, note: x.note || ''}));
   }catch(e){words=[];}
   try{examStr=localStorage.getItem(EK)||examStr;}catch(e){}
+  try{$('apiKeyInput').value=localStorage.getItem(KK)||'';}catch(e){}
+  try{
+    const savedModel=localStorage.getItem(MK);
+    if(savedModel && [...$('modelSelect').options].some(o=>o.value===savedModel)){
+      $('modelSelect').value=savedModel;
+    }
+  }catch(e){}
 }
 function save(){try{localStorage.setItem(WK,JSON.stringify(words));}catch(e){}}
 
@@ -594,10 +1036,10 @@ function draw(prev){
 
   if(!pool.length) return null;
   let candidates = pool.length > 1 ? pool.filter(w => w !== prev) : pool;
-  const ws = candidates.map(weight); 
+  const ws = candidates.map(weight);
   let r = Math.random() * ws.reduce((a,b)=>a+b, 0);
   for(let i=0; i<candidates.length; i++){
-    r -= ws[i]; 
+    r -= ws[i];
     if(r <= 0) return candidates[i];
   }
   return candidates[candidates.length-1];
@@ -612,7 +1054,7 @@ function next(){
   cur=words.length?draw(cur):null;
   if(cur) qType=pickType(cur);
   shown=false; rated=false;
-  noteOpen=false; noteEditing=false; // 每次抽新單字，筆記預設必須隱藏
+  noteOpen=false; noteEditing=false;
   render();
   if(cur && qType === 'kana') speak();
 }
@@ -676,7 +1118,6 @@ function render(){
     card.appendChild(el('div','hint','先試著回想讀音與意思，再查看答案'));
   }
 
-  /* 手動點擊展開的筆記區塊 */
   if(noteOpen){
     const nPanel = el('div', 'note-panel');
     const nHead = el('div', 'note-panel-head');
@@ -720,7 +1161,6 @@ function render(){
   const row=el('div','row');
   const rep=el('button','btn ghost','🔊 重播發音'); rep.onclick=speak; row.appendChild(rep);
 
-  // 手動切換筆記按鈕
   const hasNote = !!(cur.note && cur.note.trim());
   const noteBtnLabel = noteOpen ? '收起筆記' : (hasNote ? '📝 查看筆記' : '📝 新增筆記');
   const noteBtn = el('button', 'btn ghost', noteBtnLabel);
